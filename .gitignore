@@ -1,0 +1,19 @@
+# Python virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Local database
+*.db
+instance/
+
+# Environment variables and secrets
+.env
+
+# Frontend dependencies
+node_modules/
+dist/
+
+#exclude unnecessary files
