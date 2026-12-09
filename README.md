@@ -1,142 +1,217 @@
 # CampusLink
 
-## Overview
-
-CampusLink is a centralized student platform designed to help UC Merced students connect with one another, find roommates, form study groups, discover campus clubs, and communicate through direct messaging.
+CampusLink is a student-focused web application designed to help UC Merced students connect with each other, find roommates, discover campus clubs, join study groups, and communicate through direct messaging.
 
 ## Features
 
-### Completed
 - User registration and authentication
-- Password hashing and salting
-- Session management
-- User profile retrieval and editing
-- Database integration
-- Input validation and basic request security
-- Modular backend architecture
-
-### Planned
-- Login and registration pages
-- Student profiles
-- Student dashboard
+- User profiles
 - Roommate finder
 - Study groups
-- Club discovery
+- Campus club discovery
 - Direct messaging
+- Student dashboard
 - Responsive website design
 
 ## Tech Stack
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: Python, Flask
-- Database: SQLite, SQLAlchemy
-- Authentication: Flask sessions, Werkzeug
-- Version Control: Git, GitHub
+### Frontend
+- HTML
+- CSS
+- JavaScript
 
-The frontend and backend are served through a single Flask application.
+### Backend
+- Python
+- Flask
+- Flask-SQLAlchemy
+- SQLite
+- Werkzeug
 
-## Project Structure
+### Development Tools
+- Git
+- GitHub
+- Visual Studio Code
+
+## Current Project Structure
 
 ```text
 campus-link/
 ├── backend/
-│   ├── app.py
-│   ├── database.py
-│   ├── auth.py
-│   ├── requirements.txt
 │   ├── static/
 │   │   ├── index.html
-│   │   ├── style.css
-│   │   └── script.js
-│   ├── instance/
-│   └── venv/
+│   │   ├── script.js
+│   │   └── style.css
+│   ├── app.py
+│   ├── auth.py
+│   ├── database.py
+│   └── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-- `app.py`: Main Flask application, configuration, security, and Blueprint registration.
-- `database.py`: Shared database connection and User model.
-- `auth.py`: Authentication and profile API endpoints.
-- `static/`: Frontend HTML, CSS, and JavaScript files.
-- `instance/`: Local SQLite database.
-- `venv/`: Python virtual environment.
+Additional files will be created as individual features are developed.
 
-Additional feature files will be created during development.
+## Current Progress
+
+### Completed
+- GitHub repository setup
+- Flask application setup
+- SQLite database configuration
+- User database model
+- User registration API
+- User login API
+- User logout API
+- User profile API
+- User profile update API
+- Password hashing
+- Session-based authentication
+- Basic request security
+- Frontend and backend connection
+
+### In Development
+- Login and registration pages
+- User profile page
+- Direct messaging
+- Roommate finder
+- Study groups
+- Campus clubs
+- Student dashboard
+- Website styling
+- Deployment
+
+## Team Responsibilities
+
+### Member 1 — Authentication, Profiles & Messaging (Nathan)
+
+- Login and registration
+- User profiles
+- Direct messaging
+- Inbox and conversations
+- Shared backend architecture
+
+### Member 2 — Roommate Finder & Clubs
+
+- Roommate listings
+- Club discovery
+- Search and filters
+- Create, edit and delete listings
+- Frontend, backend and database models
+
+### Member 3 — Study Groups
+
+- Create and manage study groups
+- Search by course
+- Join and leave groups
+- Display members and meeting details
+- Frontend, backend and database models
+
+### Member 4 — Website Design & Dashboard
+
+- Homepage and student dashboard
+- Shared navigation bar
+- Shared CSS and reusable components
+- Overall website design
+- Desktop and mobile responsiveness
+- Consistent styling across all pages
+
+### Shared Responsibilities
+
+- Feature integration
+- Testing and debugging
+- Website deployment
+- Final demonstration
 
 ## Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/nmraya/campus-link.git
-cd campus-link/backend
+cd campus-link
 ```
 
-### 2. Create a virtual environment
+Make sure you have accepted the GitHub collaborator invitation before cloning the repository.
+
+### 2. Navigate to the Backend
+
+```bash
+cd backend
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 4. Activate the Virtual Environment
 
-Windows PowerShell:
+#### Windows (PowerShell)
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 .\venv\Scripts\Activate.ps1
 ```
 
-macOS/Linux:
+#### macOS / Linux
 
 ```bash
 source venv/bin/activate
 ```
 
-### 4. Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Generate a secret key
+### 6. Set the Secret Key
 
-Windows PowerShell:
+The Flask application requires a secret key for session-based authentication.
+
+#### Windows (PowerShell)
 
 ```powershell
 $env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-macOS/Linux:
+#### macOS / Linux
 
 ```bash
 export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
 ```
 
-The secret key is required for session authentication. Do not commit it to GitHub.
+The secret key should never be committed to GitHub.
 
-### 6. Start the application
+### 7. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open http://localhost:5000 in your browser.
+Open the following URL in your browser:
 
-The local database is automatically created when the application starts.
+```text
+http://localhost:5000
+```
 
-## API Endpoints
+The SQLite database will automatically be created when the application starts.
 
-| Method | Endpoint | Description | Authentication Required |
-|---|---|---|---|
-| GET | / | Homepage | No |
-| POST | /api/register | Register a user | No |
-| POST | /api/login | Log in | No |
-| POST | /api/logout | Log out | No |
-| GET | /api/me | Retrieve current profile | Yes |
-| PATCH | /api/me | Update current profile | Yes |
+## Existing API Endpoints
 
-### Registration
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | /api/register | Register a new user |
+| POST | /api/login | Log in |
+| POST | /api/logout | Log out |
+| GET | /api/me | Retrieve current user information |
+| PATCH | /api/me | Update current user information |
+
+## API Request Examples
+
+### Register
+
+POST `/api/register`
 
 ```json
 {
@@ -148,6 +223,8 @@ The local database is automatically created when the application starts.
 
 ### Login
 
+POST `/api/login`
+
 ```json
 {
     "username": "student123",
@@ -155,7 +232,9 @@ The local database is automatically created when the application starts.
 }
 ```
 
-### Profile Update
+### Update Profile
+
+PATCH `/api/me`
 
 ```json
 {
@@ -164,13 +243,69 @@ The local database is automatically created when the application starts.
 }
 ```
 
-Users can update their username, email, major, and graduation year.
+### Get Current User
+
+GET `/api/me`
+
+Example response:
+
+```json
+{
+    "id": 1,
+    "username": "student123",
+    "email": "student@example.com",
+    "major": "Computer Science",
+    "graduation_year": 2028
+}
+```
+
+## Database
+
+The application uses SQLite and Flask-SQLAlchemy.
+
+The shared database instance is defined in `database.py`.
+
+### Existing User Model
+
+| Field | Type | Description |
+| --- | --- | --- |
+| id | Integer | Primary key |
+| username | String | Unique username |
+| email | String | Unique email address |
+| password_hash | String | Hashed password |
+| major | String | Student's major |
+| graduation_year | Integer | Expected graduation year |
+
+Additional database models should use the existing shared database instance.
+
+```python
+from database import db, User
+```
+
+Do not create a separate database instance for your feature.
+
+If your database schema changes during development, you may need to recreate your local SQLite database. Only delete your local database if you do not need its existing data.
 
 ## Backend Development
 
-Each feature should be implemented in a separate Python file using Flask Blueprints.
+Each feature should have its own Python file and Flask Blueprint to keep the application organized.
 
-Example:
+Suggested files:
+
+```text
+backend/
+├── app.py
+├── auth.py
+├── database.py
+├── messages.py
+├── roommates.py
+├── clubs.py
+├── study_groups.py
+├── requirements.txt
+└── static/
+```
+
+### Example Blueprint
 
 ```python
 from flask import Blueprint, jsonify, request, session
@@ -180,10 +315,10 @@ roommates = Blueprint("roommates", __name__)
 
 @roommates.route("/api/roommates", methods=["GET"])
 def get_roommates():
-    return jsonify([])
+    return jsonify({"message": "Roommate listings"})
 ```
 
-The Blueprint must then be imported and registered in `app.py`:
+Register your Blueprint in `app.py` before the application starts.
 
 ```python
 from roommates import roommates
@@ -191,38 +326,71 @@ from roommates import roommates
 app.register_blueprint(roommates)
 ```
 
-Register all feature Blueprints before the application starts and creates database tables.
+Coordinate changes to shared files such as `app.py` and `database.py` with the other team members to avoid merge conflicts.
 
-### Database Access
+## Authentication
 
-Use the existing shared database connection:
+The application uses Flask sessions to identify logged-in users.
 
-```python
-from database import db, User
-```
-
-Do not create another SQLAlchemy instance.
-
-### Authentication
-
-Use the existing session to identify the authenticated user:
+To retrieve the current user's ID:
 
 ```python
 user_id = session.get("user_id")
+```
 
+To protect an API endpoint:
+
+```python
 if not user_id:
     return jsonify({"error": "Unauthorized"}), 401
 ```
 
-Always verify ownership before allowing users to edit or delete records. Do not trust user IDs supplied by the frontend to identify the authenticated user.
+For features that require authentication:
+
+- Use the current session to identify the user.
+- Do not trust user IDs submitted by the frontend.
+- Verify ownership before editing or deleting records.
+- Validate incoming request data.
+- Never return password hashes to the frontend.
 
 ## Frontend Development
 
-Place all HTML, CSS, and JavaScript files inside `backend/static/`.
+All frontend files should be placed inside `backend/static/`.
 
-Use relative URLs when communicating with the backend.
+Suggested frontend structure:
 
-Example GET request:
+```text
+static/
+├── index.html
+├── login.html
+├── register.html
+├── profile.html
+├── dashboard.html
+├── roommates.html
+├── clubs.html
+├── study-groups.html
+├── messages.html
+├── style.css
+├── script.js
+├── auth.js
+├── profile.js
+├── roommates.js
+├── clubs.js
+├── study-groups.js
+└── messages.js
+```
+
+This is a suggested structure and may change during development.
+
+Member 4 will establish the shared website design, navigation, colors, fonts, buttons, forms, and reusable CSS components.
+
+All members should use the shared styling when developing their feature pages.
+
+## Connecting the Frontend to the Backend
+
+Use JavaScript's Fetch API to communicate with Flask.
+
+### GET Request
 
 ```javascript
 fetch("/api/me")
@@ -230,7 +398,7 @@ fetch("/api/me")
     .then(data => console.log(data));
 ```
 
-Example POST request:
+### POST Request
 
 ```javascript
 fetch("/api/login", {
@@ -242,75 +410,138 @@ fetch("/api/login", {
         username: "student123",
         password: "Password123"
     })
-});
+})
+    .then(response => response.json())
+    .then(data => console.log(data));
 ```
 
-Session cookies are automatically included in same-origin requests.
+Use relative API URLs instead of hardcoding localhost so that requests continue working after deployment.
 
-## Proposed Team Responsibilities
+## GitHub Workflow
 
-| Member | Responsibilities | Branch |
-|---|---|---|
-| Member 1 | Authentication, profiles, direct messaging | feature/auth-profile |
-| Member 2 | Roommate finder | feature/roommates |
-| Member 3 | Study groups | feature/study-groups |
-| Member 4 | Clubs, dashboard, shared styling | feature/clubs-dashboard |
+Each member should work on their own feature branch instead of directly modifying the main branch.
 
-Each member is responsible for the frontend, backend, database models, and testing associated with their assigned feature.
+### Suggested Branches
 
-Integration, deployment, and final testing are shared responsibilities.
+| Member | Branch |
+| --- | --- |
+| Member 1 | feature/auth-profile-messaging |
+| Member 2 | feature/roommates-clubs |
+| Member 3 | feature/study-groups |
+| Member 4 | feature/design-dashboard |
 
-## Git Workflow
-
-### Update your local repository
+### 1. Update Your Local Repository
 
 ```bash
 git checkout main
 git pull origin main
 ```
 
-### Create your feature branch
+### 2. Create Your Feature Branch
+
+For example:
 
 ```bash
-git checkout -b feature/feature-name
+git checkout -b feature/study-groups
 ```
 
-### Commit changes
+### 3. Make Your Changes
+
+Develop and test your assigned feature locally.
+
+### 4. Commit Your Changes
 
 ```bash
 git add .
-git commit -m "Describe your changes"
+git commit -m "Implement study group functionality"
 ```
 
-### Push your branch
+### 5. Push Your Branch
 
 ```bash
-git push -u origin feature/feature-name
+git push -u origin feature/study-groups
 ```
 
-Create a pull request on GitHub when your feature is ready for review.
+### 6. Create a Pull Request
+
+- Open the CampusLink repository on GitHub.
+- Create a pull request from your feature branch to main.
+- Review changes before merging.
+- Notify the team when your feature is ready.
+
+### Updating Your Feature Branch
+
+Commit your current changes before updating your branch.
+
+```bash
+git checkout main
+git pull origin main
+git checkout feature/study-groups
+git merge main
+```
+
+Resolve any merge conflicts before continuing development.
 
 ## Development Guidelines
 
-- Work on your assigned feature branch.
-- Keep feature routes in separate Blueprint files.
-- Use the shared database and authentication system.
-- Coordinate changes to shared files.
-- Validate user input on the backend.
-- Test features before merging.
-- Do not commit virtual environments, local databases, or secret keys.
-- Maintain consistent styling throughout the website.
+- Keep feature-specific code in separate files.
+- Use the shared database instance.
+- Use Flask Blueprints for backend features.
+- Use relative URLs for API requests.
+- Follow the shared website styling.
+- Test features before submitting pull requests.
+- Communicate changes to shared files.
+- Do not commit virtual environments, database files, or secret keys.
+- Avoid modifying another member's feature without communicating first.
 
-## Project Status
+## Testing
 
-The authentication and profile backend has been implemented and locally tested. The application uses a modular Flask architecture and serves frontend files directly.
+Each member is responsible for testing their own feature.
 
-Remaining features, browser integration, and production deployment are under development.
+Testing should include:
 
-The current server and security configuration are intended for local development and must be updated before production deployment.
+- Valid and invalid user input
+- Authentication requirements
+- Database operations
+- API responses
+- Frontend and backend integration
+- Navigation between pages
+- Desktop and mobile layouts
 
-## Course
+## Deployment
 
-UC Merced — CSE 108: Full Stack Web Development
+The team will deploy the completed application after integrating all features.
 
-Fall 2026
+Before deployment:
+
+- Disable Flask debug mode.
+- Configure a persistent secret key.
+- Enable secure session cookies when using HTTPS.
+- Configure database initialization and persistent storage.
+- Use a production-ready application server.
+- Test all features in the deployed environment.
+
+The deployment platform will be determined by the team.
+
+## Project Timeline
+
+| Date | Milestone |
+| --- | --- |
+| December 9 | Assign team roles and set up development environments |
+| December 10–11 | Individual feature development |
+| December 12 | Complete individual features |
+| December 13 | Integration, testing and deployment |
+| December 14 | Final submission and demonstration |
+
+## Project Information
+
+- University: University of California, Merced
+- Course: CSE 108 — Full Stack Web Development
+- Semester: Fall 2026
+- Project: CampusLink
+- Team Size: 4
+- Final Submission: December 14, 2026
+- Submission Time: 5:00 PM
+- Demonstration: 6:30 PM
+
+CampusLink is an unofficial student project and is not affiliated with UC Merced.
