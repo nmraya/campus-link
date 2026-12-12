@@ -7,9 +7,44 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Welcome to CampusLink</h1>
-    <p>Connect with your fellow UC Merced students.</p>
+    <div id="navbar"></div>
 
-    <script src="/static/script.js"></script>
+    <div class="banner">
+        <div class="container">
+            <h1>Your campus, in one place.</h1>
+            <p>Find a roommate, join a study group, discover clubs, and message other UC Merced students.</p>
+            <a class="button button-gold" href="/register.html">Create an account</a>
+            <a class="button button-outline" href="/login.html">Log in</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>What you can do</h2>
+        <div class="cards">
+            <a class="card" href="/roommates.html">
+                <div class="icon">🏠</div>
+                <h3>Roommate finder</h3>
+                <p>Browse listings or post your own.</p>
+            </a>
+            <a class="card" href="/clubs.html">
+                <div class="icon">🎉</div>
+                <h3>Clubs</h3>
+                <p>Find clubs that match your interests.</p>
+            </a>
+            <a class="card" href="/study-groups.html">
+                <div class="icon">📚</div>
+                <h3>Study groups</h3>
+                <p>Join a group for your course.</p>
+            </a>
+            <a class="card" href="/messages.html">
+                <div class="icon">💬</div>
+                <h3>Messages</h3>
+                <p>Talk with other students.</p>
+            </a>
+        </div>
+        <p class="muted">CampusLink is an unofficial student project and is not affiliated with UC Merced.</p>
+    </div>
+
+    <script src="/static/nav.js"></script>
 </body>
 </html>
