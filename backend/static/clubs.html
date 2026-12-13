@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Clubs | CampusLink</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/member2.css">
+    <script src="/static/listings.js" defer></script>
+    <script src="/static/clubs.js" defer></script>
+</head>
+<body>
+    <nav id="navbar" aria-label="CampusLink navigation">
+        <div class="nav-inner">
+            <a class="brand" href="/">CampusLink</a>
+            <div class="nav-links">
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/roommates.html">Roommates</a>
+                <a href="/clubs.html"aria-current="page">Clubs</a>
+            </div>
+            <a href="/login.html">Sign in</a>
+        </div>
+    </nav>
+    <header class="banner small-banner">
+        <div class="container">
+            <h1>Campus Clubs</h1>
+            <p>Discover student organizations and find ways to get involved.</p>
+        </div>
+    </header>
+    <main class="container member2-page">
+        <p id="session-status" class="muted" role="status">
+            Checking your login...
+        </p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="listing-content" hidden>
+            <!-- Search and filter clubs -->
+            <section class="box member2-panel">
+                <h2>Find a club</h2>
+                <form id="filter-form" class="member2-filters">
+                    <label class="field">
+                        Search
+                        <input name="search"
+                               placeholder="Club name or description">
+                    </label>
+                    <label class="field">
+                        Category
+                        <select name="category">
+                            <option value="">All categories</option>
+                            <option>Academic</option>
+                            <option>Professional</option>
+                            <option>Cultural</option>
+                            <option>Recreational</option>
+                            <option>Service</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <div class="member2-actions filter-actions">
+                        <button class="button" type="submit">
+                            Search
+                        </button>
+                        <button class="button button-secondary"
+                                type="button"
+                                id="clear-filters">
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <section class="box member2-panel">
+                <h2 id="form-heading">Create a club listing</h2>
+                <form id="listing-form">
+                    <label class="field">
+                        Club name
+                        <input name="name"
+                               maxlength="100"
+                               required>
+                    </label>
+                    <label class="field">
+                        Category
+                        <select name="category" required>
+                            <option>Academic</option>
+                            <option>Professional</option>
+                            <option>Cultural</option>
+                            <option>Recreational</option>
+                            <option>Service</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        Meeting time and place
+                        <input name="meeting"
+                               maxlength="200"
+                               required
+                               placeholder="Wednesdays at 5 PM, campus library">
+                    </label>
+                    <label class="field">
+                        Public club contact
+                        <input name="contact"
+                               maxlength="150"
+                               required
+                               placeholder="Club email or social handle">
+                    </label>
+                    <label class="field">
+                        Description
+                        <textarea name="description"
+                                  maxlength="2000"
+                                  rows="4"
+                                  required
+                                  placeholder="What does your organization do?"></textarea>
+                    </label>
+                    <div class="member2-actions">
+                        <button class="button button-gold"
+                                type="submit"
+                                id="save-listing">
+                            Create listing
+                        </button>
+                        <button class="button button-secondary"
+                                type="button"
+                                id="cancel-edit"
+                                hidden>
+                            Cancel edit
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <section>
+                <h2>Club listings</h2>
+                <div id="listing-results"
+                    class="member2-results"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
