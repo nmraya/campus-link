@@ -43,7 +43,7 @@ function startListings(config){
     function editListing(item){
         editingId = item.id;
         for (const field of config.fields){
-            form.nextElementSibling.namedItem(field).value = item[field];
+            form.elements.namedItem(field).value = item[field];
         }
         heading.textContent = "Edit listing";
         save.textContent = "Save changes";
@@ -132,7 +132,7 @@ function startListings(config){
             await api(url, isEditing ? "PUT" : "POST", data);
             resetForm();
             filters.reset();
-            status.textContent = isEditing ? "Listening updated." : "Listening created.";
+            status.textContent = isEditing ? "Listing updated." : "Listing created.";
             await loadListings();
         }catch(error){
             status.textContent = error.message;
@@ -143,7 +143,7 @@ function startListings(config){
     async function init(){
         try{
             const user = await api("/api/me");
-            sessionStatus.textContent = `Singed in as ${user.username}`;
+            sessionStatus.textContent = `Signed in as ${user.username}`;
             content.hidden = false;
             await loadListings();
         }catch(error){

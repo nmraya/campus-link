@@ -1,7 +1,7 @@
 startListings({
     endpoint: "/api/roommates",
     createHeading: "Create a roommate listing",
-    fileds: [
+    fields: [
         "title",
         "listing_type",
         "location",

@@ -109,7 +109,7 @@
     font-weight: bold;
     cursor: pointer;
 }
-@media (max-width: 700px0){
+@media (max-width: 700px){
     .member2-page .member2-results,
     .member2-page .member2-filters{
         grid-template-columns: 1fr;

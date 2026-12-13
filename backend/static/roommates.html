@@ -4,7 +4,7 @@
     <meta charset=""UTF-8">
     <meta name=""viewport" content=""width=device-width, initial-scale="1.0">
     <title>Roommate Finder \ CampusLink</title>
-    <link rel=""stylesheet" href="/static/styles.css">
+    <link rel=""stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/member2.css">
     <script src="/static/listings.js" defer></script>
     <script src="/static/roommates.js" defer></script>
@@ -33,10 +33,10 @@
             Checking your login...
         </p>
         <p id="status" role="status" aria-live="polite"></p>
-        <div id=""listing-content" hidden>
-            <section class=""box member2-panel">
+        <div id="listing-content" hidden>
+            <section class="box member2-panel">
                 <h2>Find a listing</h2>
-                <form id=""filter-form" class="member2-filters">
+                <form id="filter-form" class="member2-filters">
                     <label class="field">
                         Search 
                         <input name="search"
@@ -44,10 +44,10 @@
                     </label>
                     <label class="field">
                         Listing type
-                        <select name="Listing_type">
+                        <select name="listing_type">
                             <option value="">All types</option>
-                            <option>Offerring housing</option>
-                            <option>Seeking housings</option>
+                            <option>Offering housing</option>
+                            <option>Seeking housing</option>
                         </select>
                     </label>
                     <label class="field">
@@ -64,8 +64,8 @@
                             Search 
                         </button>
                         <button class="button button-secondary"
-                                type=""button"
-                                id=""clear-filters">
+                                type="button"
+                                id="clear-filters">
                             Clear
                         </button>
                     </div>
@@ -81,7 +81,7 @@
                                 required
                                 placeholder="Room available near campus">
                     </label>
-                    <label class=""field">
+                    <label class="field">
                         Listing type
                         <select name="listing_type" required>
                             <option>Offering housing</option>
@@ -89,7 +89,7 @@
                         </select>
                     </label>
                     <label class="field">
-                        Location or preffered area 
+                        Location or preferred area 
                         <input name="location"
                                 maxlength="120"
                                 required

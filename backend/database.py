@@ -10,7 +10,7 @@ class User(db.Model):
     major = db.Column(db.String(100))
     graduation_year = db.Column(db.Integer)
 
-class RoomateListing(db.Model):
+class RoommateListing(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(
         db.Integer,
@@ -29,11 +29,11 @@ class Club(db.Model):
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("user.id"),
-        nullable=False)
+        nullable=False
     )
     name = db.Column(db.String(100), nullable=False)
     category = db.Column(db.String(40), nullable=False)
     description = db.Column(db.String(2000), nullable=False)
     meeting = db.Column(db.String(200), nullable=False)
     contact = db.Column(db.String(150), nullable=False)
-    ownder = db.relationship("User")
+    owner = db.relationship("User")

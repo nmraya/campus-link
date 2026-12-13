@@ -43,19 +43,34 @@ def clubs_page():
 @clubs.route("/api/clubs", methods=["GET"])
 def get_clubs():
     user = current_user()
+
     if user is None:
         return jsonify({"error": "Please log in"}), 401
+
     query = Club.query
+
     search = request.args.get("search", "").strip()
     category = request.args.get("category", "")
 
+    # Search by club name or description
     if search:
+        query = query.filter(or_(
+            Club.name.icontains(search, autoescape=True),
+            Club.description.icontains(search, autoescape=True)
+        ))
+
+    # Filter by category independently
+    if category:
         if category not in CATEGORIES:
             return jsonify({"error": "Invalid club category"}), 400
+
         query = query.filter_by(category=category)
 
     results = query.order_by(Club.id.desc()).all()
-    return jsonify([club_to_dict(club, user) for club in results])
+
+    return jsonify([
+        club_to_dict(club, user) for club in results
+    ])
 @clubs.route("/api/clubs", methods=["POST"])
 def create_club():
     user = current_user()

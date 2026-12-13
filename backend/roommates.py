@@ -1,11 +1,11 @@
 from flask import Blueprint, jsonify, request, session, current_app
-from sqlachemy import or_
-from database import db, User, RoomateListing
+from sqlalchemy import or_
+from database import db, User, RoommateListing
 
 roommates = Blueprint("roommates", __name__)
 LISTING_TYPES = ("Offering housing", "Seeking housing")
 
-def current_suer():
+def current_user():
     user_id = session.get("user_id")
     return db.session.get(User, user_id) if user_id else None
 
@@ -51,16 +51,16 @@ def get_roommates():
     user = current_user()
     if user is None:
         return jsonify({"error": "Please log in"}), 401
-    query = RoomateListing.query
+    query = RoommateListing.query
     search = request.args.get("search", "").strip()
     listing_type = request.args.get("listing_type", "")
-    max_rent = request.args.get("max_rent, "")
+    max_rent = request.args.get("max_rent", "")
 
     if search:
         query = query.filter(or_(
-            RoomateListing.title.icontains(search, autoescape=True),
-            RoomateListing.description.icontains(search, autoescape=True),
-            RoomateListing.location.icontains(search, autoescape=True)
+            RoommateListing.title.icontains(search, autoescape=True),
+            RoommateListing.description.icontains(search, autoescape=True),
+            RoommateListing.location.icontains(search, autoescape=True)
         ))
     if listing_type:
         if listing_type not in LISTING_TYPES:
@@ -74,10 +74,10 @@ def get_roommates():
         if not 0 <= budget <= 100000:
             return jsonify({"error": "Invalid maximum rent"}), 400
         query = query.filter(RoommateListing.rent <= budget)
-    listings = query.order_by(RoomateListing.id.desc()).all()
+    listings = query.order_by(RoommateListing.id.desc()).all()
     return jsonify([listing_to_dict(item, user) for item in listings])
 
-@roommates.route("/aoi/roommates", methods=["POST"])
+@roommates.route("/api/roommates", methods=["POST"])
 def create_roommate():
     user = current_user()
     if user is None:
@@ -85,14 +85,14 @@ def create_roommate():
     values, error = validate_listing(request.get_json(silent=True))
     if error:
         return jsonify({"error": error}), 400
-    listing = RoommmateListing(user_id=user.id, **values)
+    listing = RoommateListing(user_id=user.id, **values)
     db.session.add(listing)
     db.session.commit()
     return jsonify(listing_to_dict(listing, user)), 201
 
 @roommates.route("/api/roommates/<int:listing_id>", methods=["PUT", "DELETE"])
 def change_roommate(listing_id):
-    user = currentuser()
+    user = current_user()
     if user is None:
         return jsonify({"error": "Please log in"}), 401
     listing = db.session.get(RoommateListing, listing_id)
@@ -102,7 +102,7 @@ def change_roommate(listing_id):
         return jsonify({"error": "You can only manage your own listings"}), 403
 
     if request.method == "DELETE":
-        db.sessions.delete(listing)
+        db.session.delete(listing)
         db.session.commit()
         return jsonify({"message": "Listing deleted"})
     values, error = validate_listing(request.get_json(silent=True))
