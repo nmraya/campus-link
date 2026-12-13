@@ -1,0 +1,120 @@
+#navbar a[aria-current="page"]{
+    color: #daa900;
+    font-weight: bold;
+}
+.member2-page [hidden]{
+    display: none !important;
+}
+.member2-page .member2-panel{
+    margin-bottom: 24px;
+}
+.member2-page #status{
+    overflow-wrap: anywhere;
+}
+.member2-page #status:not(:empty){
+    padding: 14px 18px;
+    background-color: #fff4cc;
+    border-left: 6px solid #daa900;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+.member2-page label.field{
+    display: block;
+    min-width: 0;
+    font-weight: bold;
+    margin: 0;
+}
+.member2-page .field input,
+.member2-page .field select,
+.member2-page .field textarea{
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 5px;
+    padding: 11px;
+    border: 2px solid #c9d4e3;
+    border-radius: 8px;
+    background-color: white;
+    color: #1a2a3f;
+    font: inherit;
+    font-weight: normal;
+}
+.member2-page .field select:focus,
+.member2-page .field textarea:focus{
+    border-color: #002856;
+    outline: none;
+}
+.member2-page textarea{
+    resize: vertical;
+}
+.member2-page form{
+    display: grid;
+    gap: 15px;
+}
+.member2-page .member2-filters{
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    align-items: end;
+}
+.member2-page .filter-actions{
+    grid-column: 1 / -1;
+}
+.member2-page .member2-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.member2-page .button-secondary,
+.member2-page .member2-card button{
+    background-color: #e3ebf7;
+    color: #002856;
+}
+.member2-page .button-secondary:hover,
+.member2-page .member2-card button:hover{
+    background-color: #c9d4e3;
+}
+.member2-page button:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.member2-page .member2-results{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.member2-page .member2-card{
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background-color: white;
+    border-top: 5px solid #daa900;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 10px rgba(0, 40, 86, 0.12);
+}
+.member2-page .member2-card h3{
+    color: #002856;
+    margin-bottom: 8px;
+}
+.member2-page .member2-card p{
+    margin: 8px 0;
+}
+.member2-page .member2-description{
+    white-space: pre-wrap;
+}
+.member2-page .member2-card button{
+    border: 0;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+@media (max-width: 700px0){
+    .member2-page .member2-results,
+    .member2-page .member2-filters{
+        grid-template-columns: 1fr;
+    }
+    .member2-page .member2-panel{
+        padding: 18px;
+    }
+}
