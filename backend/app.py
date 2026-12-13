@@ -2,6 +2,9 @@ from flask import Flask, jsonify, request
 import os
 from database import db
 from auth import auth
+from roommates import roommates
+from clubs import clubs
+
 
 # Application configuration
 app = Flask(__name__)
@@ -23,6 +26,9 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 app.register_blueprint(auth)
+app.register_blueprint(roommates)
+app.register_blueprint(clubs)
+
 
 # Basic CSRF mitigation
 @app.before_request

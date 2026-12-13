@@ -9,3 +9,31 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     major = db.Column(db.String(100))
     graduation_year = db.Column(db.Integer)
+
+class RoomateListing(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id"),
+        nullable=False
+    )
+    title = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.String(2000), nullable=False)
+    location = db.Column(db.String(120), nullable=False)
+    rent = db.Column(db.Integer, nullable=False)
+    listing_type = db.Column(db.String(30), nullable=False)
+    owner = db.relationship("User")
+
+class Club(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id"),
+        nullable=False)
+    )
+    name = db.Column(db.String(100), nullable=False)
+    category = db.Column(db.String(40), nullable=False)
+    description = db.Column(db.String(2000), nullable=False)
+    meeting = db.Column(db.String(200), nullable=False)
+    contact = db.Column(db.String(150), nullable=False)
+    ownder = db.relationship("User")
