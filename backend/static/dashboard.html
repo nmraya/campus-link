@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CampusLink</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <div class="banner small-banner">
+        <div class="container">
+            <h1 id="greeting">Dashboard</h1>
+            <p>Here is what is happening on campus.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="profile-notice" class="notice" style="display:none">
+            Add your major and graduation year so other students can find you.
+            <a href="/profile.html">Complete your profile</a>
+        </div>
+
+        <div id="dashboard">
+            <div id="features">
+                <h2>Explore CampusLink</h2>
+                <div class="cards">
+                    <a class="card" href="/roommates.html">
+                        <div class="icon">🏠</div>
+                        <h3>Roommate finder</h3>
+                        <p>Browse listings or post your own.</p>
+                    </a>
+                    <a class="card" href="/clubs.html">
+                        <div class="icon">🎉</div>
+                        <h3>Clubs</h3>
+                        <p>Find clubs that match your interests.</p>
+                    </a>
+                    <a class="card" href="/study-groups.html">
+                        <div class="icon">📚</div>
+                        <h3>Study groups</h3>
+                        <p>Join a group for your course.</p>
+                    </a>
+                    <a class="card" href="/messages.html">
+                        <div class="icon">💬</div>
+                        <h3>Messages</h3>
+                        <p>Talk with other students.</p>
+                    </a>
+                </div>
+            </div>
+
+            <div id="profile" class="box">
+                <div id="avatar"></div>
+                <h2>Your profile</h2>
+                <p><b>Username</b><br><span id="p-username"></span></p>
+                <p><b>Email</b><br><span id="p-email"></span></p>
+                <p><b>Major</b><br><span id="p-major"></span></p>
+                <p><b>Graduation year</b><br><span id="p-year"></span></p>
+                <a class="button" href="/profile.html">Edit profile</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/nav.js"></script>
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

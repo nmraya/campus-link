@@ -47,6 +47,11 @@ def protect_against_csrf():
 def home():
     return app.send_static_file("index.html")
 
+# Serve any page in the static folder, e.g. /dashboard.html
+@app.route("/<page>.html")
+def serve_page(page):
+    return app.send_static_file(page + ".html")
+
 # Local development server
 if __name__ == "__main__":
     with app.app_context():
