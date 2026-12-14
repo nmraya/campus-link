@@ -129,7 +129,7 @@ a {
     margin-bottom: 5px;
 }
 
-.field input {
+.field input, .field select {
     width: 100%;
     padding: 11px;
     box-sizing: border-box;
@@ -138,7 +138,7 @@ a {
     font-size: 16px;
 }
 
-.field input:focus {
+.field input:focus, .field select:focus {
     border-color: #002856;
     outline: none;
 }

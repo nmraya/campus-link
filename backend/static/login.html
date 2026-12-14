@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel = "stylesheet" href = "/static/style.css">
+        <!-- link to stylesheet goes in head -->
+    </head>
+    
+
+    <body>
+        <div id = "navbar"> <!-- id (#) is for unique elements (only one nav bar) -->
+            <div class = "nav-inner"> <!-- class (.) for multiple use -->
+                <a class = "brand" href = "/">CampusLink</a> <!-- <a> used for anchor (link), 
+                    CampusLink will take you to main page (so it is a link)-->
+            </div>
+        </div>
+
+        <div class = "container"> <!-- container for proper spacing -->
+            <div class = "box" style = "min-height: 400px;"> 
+                <!-- put box in div NOT p or h1 -->
+                <h1> Log in </h1>
+                <p>Welcome to CampusLink</p>
+
+                <form id = "login-form">
+
+                    <div class = "field">
+                        <label for="username">Username</label> <!--
+                        Displays word username and connects to input with id username-->
+                        <input type = "text" id="username" required> <!--
+                        tells browser what type is accepted, id is username, & 
+                        required prevents user from submitting with empty user-->
+
+                    </div>
+
+                    <div class = "field">
+                        <label for="password">Password</label>
+                        <input type = "password" id="password" required> <!--
+                        change type to password to hide characters-->
+                    </div>
+
+                    <button class ="button" type="Submit">Log in</button>
+                    <!-- <button> creates clickable button, when we had <h2> before
+                        and our div was set to our class button, it didnt work if we 
+                        clicked on the button, type submit tells browser to submit
+                        form when clicked -->
+
+                </form>
+
+                <div>
+                    <p>Don't have an account? <a href = "/register.html">Register here</a></p>
+                </div>
+                
+
+            </div>
+        </div>
+
+        <script src="/static/auth.js"></script>
+
+    </body>
+
+</html>
