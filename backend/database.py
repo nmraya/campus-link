@@ -37,3 +37,20 @@ class Club(db.Model):
     meeting = db.Column(db.String(200), nullable=False)
     contact = db.Column(db.String(150), nullable=False)
     owner = db.relationship("User")
+
+study_group_members = db.Table(
+    "study_group_members",
+    db.Column("group_id", db.Integer, db.ForeignKey("study_group.id"), primary_key=True),
+    db.Column("user_id", db.Integer, db.ForeignKey("user.id"), primary_key=True)
+)
+
+class StudyGroup(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    course = db.Column(db.String(20), nullable=False)
+    title = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.String(2000), nullable=False)
+    meeting_time = db.Column(db.String(100), nullable=False)
+    location = db.Column(db.String(120), nullable=False)
+    owner = db.relationship("User")
+    members = db.relationship("User", secondary=study_group_members)
