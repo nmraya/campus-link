@@ -4,33 +4,55 @@ from database import db, User, Message
 
 messages = Blueprint("messages", __name__)
 
+DIRECTORY_EMAIL = "directory@campuslink.invalid"
+
+
+# Retrieve the authenticated student
+def current_user():
+    user_id = session.get("user_id")
+
+    if not user_id:
+        return None
+
+    user = db.session.get(User, user_id)
+
+    if not user or user.email == DIRECTORY_EMAIL:
+        return None
+
+    return user
+
 
 # Retrieve users available to message
 @messages.route("/api/messages/users", methods=["GET"])
 def get_users():
-    user_id = session.get("user_id")
+    user = current_user()
 
-    if not user_id:
+    if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
-    users = User.query.filter(User.id != user_id).all()
+    users = User.query.filter(
+        User.id != user.id,
+        User.email != DIRECTORY_EMAIL
+    ).order_by(User.username.asc()).all()
 
     return jsonify([
         {
-            "id": user.id,
-            "username": user.username
+            "id": student.id,
+            "username": student.username
         }
-        for user in users
+        for student in users
     ]), 200
 
 
 # Send a message
 @messages.route("/api/messages", methods=["POST"])
 def send_message():
-    user_id = session.get("user_id")
+    user = current_user()
 
-    if not user_id:
+    if not user:
         return jsonify({"error": "Unauthorized"}), 401
+
+    user_id = user.id
 
     data = request.get_json(silent=True)
 
@@ -59,6 +81,11 @@ def send_message():
     if not receiver:
         return jsonify({"error": "User not found"}), 404
 
+    if receiver.email == DIRECTORY_EMAIL:
+        return jsonify({
+            "error": "Directory accounts cannot receive messages"
+        }), 400
+
     message = Message(
         sender_id=user_id,
         receiver_id=receiver_id,
@@ -68,21 +95,35 @@ def send_message():
     db.session.add(message)
     db.session.commit()
 
-    return jsonify({"message": "Message sent successfully"}), 201
+    return jsonify({
+        "message": "Message sent successfully"
+    }), 201
 
 
 # Retrieve conversation between two users
 @messages.route("/api/messages/<int:other_id>", methods=["GET"])
 def get_conversation(other_id):
-    user_id = session.get("user_id")
+    user = current_user()
 
-    if not user_id:
+    if not user:
         return jsonify({"error": "Unauthorized"}), 401
+
+    user_id = user.id
+
+    if other_id == user_id:
+        return jsonify({
+            "error": "Cannot open a conversation with yourself"
+        }), 400
 
     other_user = db.session.get(User, other_id)
 
     if not other_user:
         return jsonify({"error": "User not found"}), 404
+
+    if other_user.email == DIRECTORY_EMAIL:
+        return jsonify({
+            "error": "Directory accounts do not support messaging"
+        }), 400
 
     conversation = Message.query.filter(
         or_(
@@ -95,7 +136,10 @@ def get_conversation(other_id):
                 Message.receiver_id == user_id
             )
         )
-    ).order_by(Message.timestamp.asc(), Message.id.asc()).all()
+    ).order_by(
+        Message.timestamp.asc(),
+        Message.id.asc()
+    ).all()
 
     for message in conversation:
         if message.receiver_id == user_id:
@@ -119,17 +163,22 @@ def get_conversation(other_id):
 # Retrieve inbox
 @messages.route("/api/messages/inbox", methods=["GET"])
 def get_inbox():
-    user_id = session.get("user_id")
+    user = current_user()
 
-    if not user_id:
+    if not user:
         return jsonify({"error": "Unauthorized"}), 401
+
+    user_id = user.id
 
     all_messages = Message.query.filter(
         or_(
             Message.sender_id == user_id,
             Message.receiver_id == user_id
         )
-    ).order_by(Message.timestamp.desc(), Message.id.desc()).all()
+    ).order_by(
+        Message.timestamp.desc(),
+        Message.id.desc()
+    ).all()
 
     conversations = {}
 
@@ -143,6 +192,9 @@ def get_inbox():
             other_user = db.session.get(User, other_id)
 
             if not other_user:
+                continue
+
+            if other_user.email == DIRECTORY_EMAIL:
                 continue
 
             conversations[other_id] = {

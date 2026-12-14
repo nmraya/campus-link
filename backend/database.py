@@ -12,16 +12,27 @@ class User(db.Model):
 
 class RoommateListing(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("user.id"),
         nullable=False
     )
+
     title = db.Column(db.String(100), nullable=False)
     description = db.Column(db.String(2000), nullable=False)
     location = db.Column(db.String(120), nullable=False)
     rent = db.Column(db.Integer, nullable=False)
     listing_type = db.Column(db.String(30), nullable=False)
+
+    # Roommate compatibility preferences
+    interests = db.Column(db.String(500), nullable=False, default="")
+    sleep_schedule = db.Column(db.String(30), nullable=False, default="")
+    cleanliness = db.Column(db.String(30), nullable=False, default="")
+    noise_preference = db.Column(db.String(30), nullable=False, default="")
+    guest_preference = db.Column(db.String(30), nullable=False, default="")
+    move_in_date = db.Column(db.String(20), nullable=False, default="")
+
     owner = db.relationship("User")
 
 class Club(db.Model):

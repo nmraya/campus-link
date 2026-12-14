@@ -1,119 +1,161 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="/static/style.css">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    </head>
+    <title>My Profile | CampusLink</title>
 
-    <body>
-        <div id="navbar">
-            <div class="nav-inner">
-                <a class="brand">CampusLink</a>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/profile.css">
+</head>
+
+<body>
+
+    <nav id="navbar" aria-label="CampusLink navigation">
+        <div class="nav-inner">
+            <a class="brand" href="/">CampusLink</a>
+
+            <div class="nav-links">
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/roommates.html">Roommates</a>
+                <a href="/clubs.html">Clubs</a>
+                <a href="/study-groups.html">Study Groups</a>
+                <a href="/messages.html">Messages</a>
+                <a href="/profile.html" aria-current="page">Profile</a>
             </div>
         </div>
+    </nav>
 
+    <header class="banner small-banner">
         <div class="container">
+            <h1>My Profile</h1>
+            <p>Manage your personal and academic information.</p>
+        </div>
+    </header>
 
-            <div class="box">
-                <h2>Edit Profile</h2>
-                <p>Manage your personal and academic information</p>
+    <main class="container profile-page">
 
-                <form id = "profile-change-form">
-                    
-                    <div class="field">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" required>
-                    </div>
+        <div class="box profile-card">
 
+            <h2>Edit Profile</h2>
 
-                    <div class="field">
-                        <label for="major">Major</label>
-                        <select id="major">
-                            <option value="">Select your major</option>
-                            <option value="Accounting">Accounting</option>
-                            <option value="Aerospace Engineering">Aerospace Engineering</option>
-                            <option value="Anthropology">Anthropology</option>
-                            <option value="Applied Mathematical Sciences">Applied Mathematical Sciences</option>
-                            <option value="Artificial Intelligence">Artificial Intelligence</option>
-                            <option value="Biochemical and Biomolecular Engineering">Biochemical and Biomolecular Engineering</option>
-                            <option value="Biochemistry">Biochemistry</option>
-                            <option value="Bioengineering">Bioengineering</option>
-                            <option value="Biological Sciences">Biological Sciences</option>
-                            <option value="Business Administration">Business Administration</option>
-                            <option value="Chemical Engineering">Chemical Engineering</option>
-                            <option value="Chemistry">Chemistry</option>
-                            <option value="Civil Engineering">Civil Engineering</option>
-                            <option value="Cognitive Science">Cognitive Science</option>
-                            <option value="Communication and Media">Communication and Media</option>
-                            <option value="Computer Science">Computer Science</option>
-                            <option value="Computer Science and Engineering">Computer Science and Engineering</option>
-                            <option value="Critical Race and Ethnic Studies">Critical Race and Ethnic Studies</option>
-                            <option value="Data Science and Analytics">Data Science and Analytics</option>
-                            <option value="Data Science and Computing">Data Science and Computing</option>
-                            <option value="Ecology, Evolution, and Conservation Biology">Ecology, Evolution, and Conservation Biology</option>
-                            <option value="Economics">Economics</option>
-                            <option value="Electrical Engineering">Electrical Engineering</option>
-                            <option value="Environmental Engineering">Environmental Engineering</option>
-                            <option value="Environmental Humanities">Environmental Humanities</option>
-                            <option value="Environmental Systems Science">Environmental Systems Science</option>
-                            <option value="Global Arts Studies">Global Arts Studies</option>
-                            <option value="History">History</option>
-                            <option value="Liberal Studies">Liberal Studies</option>
-                            <option value="Literatures in English">Literatures in English</option>
-                            <option value="Management and Business Economics">Management and Business Economics</option>
-                            <option value="Management of Innovation, Sustainability, and Technology (MIST)">Management of Innovation, Sustainability, and Technology (MIST)</option>
-                            <option value="Materials Science and Engineering">Materials Science and Engineering</option>
-                            <option value="Mechanical Engineering">Mechanical Engineering</option>
-                            <option value="Neuroscience">Neuroscience</option>
-                            <option value="Philosophy">Philosophy</option>
-                            <option value="Physics">Physics</option>
-                            <option value="Political Science">Political Science</option>
-                            <option value="Psychology">Psychology</option>
-                            <option value="Public Health">Public Health</option>
-                            <option value="Science, Technology, and Ethics">Science, Technology, and Ethics</option>
-                            <option value="Sociology">Sociology</option>
-                            <option value="Spanish">Spanish</option>
-                            <option value="Writing Studies">Writing Studies</option>
-                            <option value="Undeclared">Undeclared</option>
-                        </select>
+            <p class="profile-description">
+                Keep your profile up to date so other students
+                can get to know you.
+            </p>
 
-                    </div>
+            <form id="profile-change-form">
 
-                    <div class="field">
-                        <label for="graduation_year">Graduation Year</label>
-                        <select id="graduation_year">
-                            <option value="">Select graduation year</option>
-                            <option value="2026">2026</option>
-                            <option value="2027">2027</option>
-                            <option value="2028">2028</option>
-                            <option value="2029">2029</option>
-                            <option value="2030">2030</option>
-                            <option value="2031">2031</option>
-                            <option value="2032">2032</option>
-                        </select>
-                    </div>
+                <div class="field">
+                    <label for="username">Username</label>
 
-                    <button class="button" type="submit">Save Changes</button>
-                    <a class="button" href="/dashboard.html">Cancel</a>
+                    <input type="text"
+                           id="username"
+                           required>
+                </div>
 
+                <div class="field">
+                    <label for="major">Major</label>
 
+                    <select id="major">
+                        <option value="">Select your major</option>
+                        <option value="Accounting">Accounting</option>
+                        <option value="Aerospace Engineering">Aerospace Engineering</option>
+                        <option value="Anthropology">Anthropology</option>
+                        <option value="Applied Mathematical Sciences">Applied Mathematical Sciences</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="Biochemical and Biomolecular Engineering">Biochemical and Biomolecular Engineering</option>
+                        <option value="Biochemistry">Biochemistry</option>
+                        <option value="Bioengineering">Bioengineering</option>
+                        <option value="Biological Sciences">Biological Sciences</option>
+                        <option value="Business Administration">Business Administration</option>
+                        <option value="Chemical Engineering">Chemical Engineering</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Cognitive Science">Cognitive Science</option>
+                        <option value="Communication and Media">Communication and Media</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                        <option value="Critical Race and Ethnic Studies">Critical Race and Ethnic Studies</option>
+                        <option value="Data Science and Analytics">Data Science and Analytics</option>
+                        <option value="Data Science and Computing">Data Science and Computing</option>
+                        <option value="Ecology, Evolution, and Conservation Biology">Ecology, Evolution, and Conservation Biology</option>
+                        <option value="Economics">Economics</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Environmental Engineering">Environmental Engineering</option>
+                        <option value="Environmental Humanities">Environmental Humanities</option>
+                        <option value="Environmental Systems Science">Environmental Systems Science</option>
+                        <option value="Global Arts Studies">Global Arts Studies</option>
+                        <option value="History">History</option>
+                        <option value="Liberal Studies">Liberal Studies</option>
+                        <option value="Literatures in English">Literatures in English</option>
+                        <option value="Management and Business Economics">Management and Business Economics</option>
+                        <option value="Management of Innovation, Sustainability, and Technology (MIST)">Management of Innovation, Sustainability, and Technology (MIST)</option>
+                        <option value="Materials Science and Engineering">Materials Science and Engineering</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Neuroscience">Neuroscience</option>
+                        <option value="Philosophy">Philosophy</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Political Science">Political Science</option>
+                        <option value="Psychology">Psychology</option>
+                        <option value="Public Health">Public Health</option>
+                        <option value="Science, Technology, and Ethics">Science, Technology, and Ethics</option>
+                        <option value="Sociology">Sociology</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Writing Studies">Writing Studies</option>
+                        <option value="Undeclared">Undeclared</option>
+                    </select>
+                </div>
 
+                <div class="field">
+                    <label for="graduation_year">
+                        Graduation Year
+                    </label>
 
-                </form>
+                    <select id="graduation_year">
+                        <option value="">Select graduation year</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="2031">2031</option>
+                        <option value="2032">2032</option>
+                    </select>
+                </div>
 
-            </div>
+                <div class="profile-actions">
 
+                    <button class="button button-gold"
+                            type="submit">
+                        Save Changes
+                    </button>
 
+                    <a class="button profile-cancel"
+                       href="/dashboard.html">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
 
         </div>
 
+        <div class="profile-tip">
+            <strong>Why complete your profile?</strong>
 
-        <script src="/static/profile.js"></script>
+            <p>
+                Your academic information helps other students
+                discover potential roommates, study partners,
+                and connections within the CampusLink community.
+            </p>
+        </div>
 
-    </body>
+    </main>
 
+    <script src="/static/profile.js"></script>
 
-
-
-
+</body>
 </html>

@@ -1,17 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Messages | CampusLink</title>
+
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/messages.css">
 </head>
 <body>
 
-    <div id="navbar"></div>
+    <nav id="navbar" aria-label="CampusLink navigation">
+        <div class="nav-inner">
+            <a class="brand" href="/">CampusLink</a>
 
-    <div class="container">
-        <h2>Messages</h2>
-        <p>Connect with other UC Merced students.</p>
+            <div class="nav-links">
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/roommates.html">Roommates</a>
+                <a href="/clubs.html">Clubs</a>
+                <a href="/study-groups.html">Study Groups</a>
+                <a href="/messages.html" aria-current="page">Messages</a>
+                <a href="/profile.html">Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="banner small-banner">
+        <div class="container">
+            <h1>Messages</h1>
+            <p>
+                Connect with other UC Merced students
+                and keep your conversations in one place.
+            </p>
+        </div>
+    </header>
+
+    <main class="container messages-page">
 
         <div class="messaging-layout">
 
@@ -24,32 +49,42 @@
 
                 <h3>New Message</h3>
 
-                <input type="text" id="user-search"
+                <input type="text"
+                       id="user-search"
                        placeholder="Search students...">
 
                 <div id="user-list"></div>
             </div>
 
             <div class="box messaging-chat">
-                <h3 id="chat-title">Select a conversation</h3>
+
+                <h3 id="chat-title">
+                    Select a conversation
+                </h3>
 
                 <div id="message-list"></div>
 
                 <form id="message-form" hidden>
-                    <input type="text" id="message-input"
+
+                    <input type="text"
+                           id="message-input"
                            placeholder="Type a message..."
-                           maxlength="2000" required>
+                           maxlength="2000"
+                           required>
 
                     <button class="button" type="submit">
                         Send
                     </button>
+
                 </form>
+
             </div>
 
         </div>
-    </div>
 
-    <script src="/static/nav.js"></script>
+    </main>
+
     <script src="/static/messages.js"></script>
+
 </body>
 </html>

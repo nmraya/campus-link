@@ -3,77 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Study Groups | CampusLink</title>
+
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/member2.css">
+
     <script src="/static/study-groups.js" defer></script>
 </head>
+
 <body>
+
     <nav id="navbar" aria-label="CampusLink navigation">
         <div class="nav-inner">
             <a class="brand" href="/">CampusLink</a>
+
             <div class="nav-links">
                 <a href="/dashboard.html">Dashboard</a>
                 <a href="/roommates.html">Roommates</a>
                 <a href="/clubs.html">Clubs</a>
                 <a href="/study-groups.html" aria-current="page">Study Groups</a>
+                <a href="/messages.html">Messages</a>
+                <a href="/profile.html">Profile</a>
             </div>
-            <a href="/login.html">Sign in</a>
         </div>
     </nav>
+
     <header class="banner small-banner">
         <div class="container">
             <h1>Study Groups</h1>
             <p>Find classmates and study together.</p>
         </div>
     </header>
+
     <main class="container member2-page">
+
         <p id="session-status" class="muted" role="status">
             Checking your login...
         </p>
+
         <p id="status" role="status" aria-live="polite"></p>
+
         <div id="listing-content" hidden>
+
             <section class="box member2-panel">
                 <h2>Find a group</h2>
+
                 <form id="filter-form" class="member2-filters">
-                    <label class="field">Course
-                        <input name="course" maxlength="20" placeholder="CSE 108">
+
+                    <label class="field">
+                        Course
+
+                        <input name="course"
+                               maxlength="20"
+                               placeholder="CSE 108">
                     </label>
+
                     <div class="member2-actions filter-actions">
-                        <button class="button" type="submit">Search</button>
-                        <button class="button button-secondary" type="button" id="clear-filters">Clear</button>
+
+                        <button class="button" type="submit">
+                            Search
+                        </button>
+
+                        <button class="button button-secondary"
+                                type="button"
+                                id="clear-filters">
+                            Clear
+                        </button>
+
                     </div>
+
                 </form>
             </section>
+
             <section class="box member2-panel">
-                <h2 id="form-heading">Create a study group</h2>
+
+                <h2 id="form-heading">
+                    Create a study group
+                </h2>
+
                 <form id="group-form">
-                    <label class="field">Course
-                        <input name="course" maxlength="20" placeholder="CSE 108" required>
+
+                    <label class="field">
+                        Course
+
+                        <input name="course"
+                               maxlength="20"
+                               placeholder="CSE 108"
+                               required>
                     </label>
-                    <label class="field">Group name
-                        <input name="title" maxlength="100" placeholder="Final project prep" required>
+
+                    <label class="field">
+                        Group name
+
+                        <input name="title"
+                               maxlength="100"
+                               placeholder="Final project prep"
+                               required>
                     </label>
-                    <label class="field">Meeting time
-                        <input name="meeting_time" maxlength="100" placeholder="Mondays at 5 PM" required>
+
+                    <label class="field">
+                        Meeting time
+
+                        <input name="meeting_time"
+                               maxlength="100"
+                               placeholder="Mondays at 5 PM"
+                               required>
                     </label>
-                    <label class="field">Location
-                        <input name="location" maxlength="120" placeholder="Kolligian Library" required>
+
+                    <label class="field">
+                        Location
+
+                        <input name="location"
+                               maxlength="120"
+                               placeholder="Kolligian Library"
+                               required>
                     </label>
-                    <label class="field">Description
-                        <textarea name="description" maxlength="2000" rows="4" required></textarea>
+
+                    <label class="field">
+                        Description
+
+                        <textarea name="description"
+                                  maxlength="2000"
+                                  rows="4"
+                                  required></textarea>
                     </label>
+
                     <div class="member2-actions">
-                        <button class="button button-gold" type="submit" id="save-group">Create group</button>
-                        <button class="button button-secondary" type="button" id="cancel-edit" hidden>Cancel edit</button>
+
+                        <button class="button button-gold"
+                                type="submit"
+                                id="save-group">
+                            Create group
+                        </button>
+
+                        <button class="button button-secondary"
+                                type="button"
+                                id="cancel-edit"
+                                hidden>
+                            Cancel edit
+                        </button>
+
                     </div>
+
                 </form>
+
             </section>
+
             <section>
                 <h2>Study groups</h2>
-                <div id="listing-results" class="member2-results"></div>
+
+                <div id="listing-results"
+                     class="member2-results"></div>
             </section>
+
         </div>
+
     </main>
+
 </body>
 </html>

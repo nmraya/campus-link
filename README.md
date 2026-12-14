@@ -544,4 +544,14 @@ The deployment platform will be determined by the team.
 - Submission Time: 5:00 PM
 - Demonstration: 6:30 PM
 
-CampusLink is an unofficial student project and is not affiliated with UC Merced.
+## Disclaimer and Data Attribution
+
+CampusLink is an independent educational project developed
+for CSE 108 at UC Merced.
+
+CampusLink is not affiliated with or endorsed by UC Merced
+or CatLife. Preloaded organization listings are based on
+publicly available CatLife directory information.
+
+For official and current organization information, visit:
+https://ucmerced.presence.io/organizations

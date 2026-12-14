@@ -6,6 +6,7 @@ from roommates import roommates
 from clubs import clubs
 from study_groups import study_groups
 from messages import messages
+from flask import Flask, jsonify, request, session, redirect
 
 
 # Application configuration
@@ -49,6 +50,9 @@ def protect_against_csrf():
 # Health / welcome endpoint
 @app.route("/")
 def home():
+    if session.get("user_id"):
+        return redirect("/dashboard.html")
+
     return app.send_static_file("index.html")
 
 # Serve any page in the static folder, e.g. /dashboard.html
