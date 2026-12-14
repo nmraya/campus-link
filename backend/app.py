@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request, session, redirect
 from werkzeug.middleware.proxy_fix import ProxyFix
 import os
+from sqlalchemy import inspect, text    
 
 from database import db, User
 from auth import auth
@@ -61,6 +62,28 @@ app.register_blueprint(messages)
 # Create database tables
 with app.app_context():
     db.create_all()
+
+    columns = {
+        column["name"]
+        for column in inspect(db.engine).get_columns(
+            "roommate_listing"
+        )
+    }
+
+    with db.engine.begin() as connection:
+
+        if "housing_arrangement" not in columns:
+            connection.execute(text("""
+                ALTER TABLE roommate_listing
+                ADD COLUMN housing_arrangement VARCHAR(40)
+                NOT NULL DEFAULT 'Not specified'
+            """))
+
+        connection.execute(text("""
+            UPDATE roommate_listing
+            SET listing_type = 'Seeking a roommate'
+            WHERE listing_type = 'Offering housing'
+        """))
 
 
 # Protect authenticated pages and API endpoints

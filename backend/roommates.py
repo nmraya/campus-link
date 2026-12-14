@@ -6,8 +6,16 @@ from datetime import date
 roommates = Blueprint("roommates", __name__)
 
 LISTING_TYPES = (
-    "Offering housing",
+    "Seeking a roommate",
     "Seeking housing"
+)
+
+HOUSING_ARRANGEMENTS = (
+    "Men's shared housing",
+    "Women's shared housing",
+    "Mixed-gender housing",
+    "No preference",
+    "Not specified"
 )
 
 SLEEP_SCHEDULES = (
@@ -126,6 +134,7 @@ def listing_to_dict(listing, user, mine=None):
         "location": listing.location,
         "rent": listing.rent,
         "listing_type": listing.listing_type,
+        "housing_arrangement": listing.housing_arrangement,
 
         "interests": listing.interests,
         "sleep_schedule": listing.sleep_schedule,
@@ -149,7 +158,6 @@ def validate_listing(data):
     for field, limit in (
         ("title", 100),
         ("description", 2000),
-        ("location", 120),
         ("interests", 500)
     ):
         value = data.get(field)
@@ -169,27 +177,54 @@ def validate_listing(data):
     if not parse_interests(values["interests"]):
         return None, "Enter at least one interest"
 
-    rent = data.get("rent")
-
-    if type(rent) is not int or not 0 <= rent <= 100000:
-        return None, "Enter a valid monthly budget"
-
-    values["rent"] = rent
-
-    # Validate dropdown selections
     for field, choices in (
         ("listing_type", LISTING_TYPES),
         ("sleep_schedule", SLEEP_SCHEDULES),
         ("cleanliness", CLEANLINESS_LEVELS),
         ("noise_preference", NOISE_PREFERENCES),
-        ("guest_preference", GUEST_PREFERENCES)
+        ("guest_preference", GUEST_PREFERENCES),
+        ("housing_arrangement", HOUSING_ARRANGEMENTS)
     ):
         value = data.get(field)
 
         if value not in choices:
-            return None, f"Choose a valid {field.replace('_', ' ')}"
+            return None, (
+                f"Choose a valid {field.replace('_', ' ')}"
+            )
 
         values[field] = value
+
+    seeking_roommate = (
+        values["listing_type"] == "Seeking a roommate"
+    )
+
+    location = data.get("location", "")
+
+    if not isinstance(location, str):
+        return None, "Invalid location"
+
+    location = location.strip()
+
+    if len(location) > 120:
+        return None, "Location is too long"
+
+    if seeking_roommate and not location:
+        return None, "Enter your housing location"
+
+    values["location"] = location
+
+    if (
+        seeking_roommate
+        and values["housing_arrangement"] == "No preference"
+    ):
+        return None, "Choose your current household arrangement"
+
+    rent = data.get("rent")
+
+    if type(rent) is not int or not 0 <= rent <= 100000:
+        return None, "Enter a valid monthly rent or budget"
+
+    values["rent"] = rent
 
     move_in_date = data.get("move_in_date", "")
 

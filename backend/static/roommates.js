@@ -1,3 +1,113 @@
+
+const roommateForm = document.getElementById("listing-form");
+
+const listingType =
+    roommateForm.elements.namedItem("listing_type");
+
+const locationInput =
+    roommateForm.elements.namedItem("location");
+
+const arrangementInput =
+    roommateForm.elements.namedItem("housing_arrangement");
+
+const locationPreference =
+    document.getElementById("location-preference");
+
+
+// Dynamically update housing fields
+function updateHousingFields(){
+
+    const seekingRoommate =
+        listingType.value === "Seeking a roommate";
+
+    // Only show location preferences when seeking housing
+    document.getElementById("location-preference-field").hidden =
+        seekingRoommate;
+
+    const showLocation =
+        seekingRoommate ||
+        locationPreference.value === "specific";
+
+    document.getElementById("location-field").hidden =
+        !showLocation;
+
+    locationInput.required = showLocation;
+    locationInput.disabled = !showLocation;
+
+    // Update location label
+    document.getElementById("location-label").textContent =
+        seekingRoommate
+            ? "Housing location"
+            : "Preferred location";
+
+    // Update monthly cost label
+    document.getElementById("rent-label").textContent =
+        seekingRoommate
+            ? "Monthly rent per person ($)"
+            : "Monthly budget ($)";
+
+    // Update move-in date label
+    document.getElementById("move-in-label").textContent =
+        seekingRoommate
+            ? "Available move-in date"
+            : "Preferred move-in date";
+
+    // Update housing arrangement label
+    document.getElementById("arrangement-label").textContent =
+        seekingRoommate
+            ? "Current household arrangement"
+            : "Preferred housing arrangement";
+
+    // No preference is only applicable when seeking housing
+    const noPreference = Array.from(arrangementInput.options)
+        .find(option => option.value === "No preference");
+
+    noPreference.disabled = seekingRoommate;
+
+    if(
+        seekingRoommate &&
+        arrangementInput.value === "No preference"
+    ){
+        arrangementInput.value = "Not specified";
+    }
+}
+
+
+// Update fields when housing situation changes
+listingType.addEventListener(
+    "change",
+    updateHousingFields
+);
+
+
+// Update fields when location preference changes
+locationPreference.addEventListener(
+    "change",
+    updateHousingFields
+);
+
+
+// Restore default fields when the form is reset
+roommateForm.addEventListener("reset", () => {
+    setTimeout(updateHousingFields, 0);
+});
+
+
+// Restore the correct fields when editing a profile
+roommateForm.addEventListener("listing:edit", () => {
+
+    locationPreference.value = locationInput.value.trim()
+        ? "specific"
+        : "flexible";
+
+    updateHousingFields();
+});
+
+
+// Initialize housing fields
+updateHousingFields();
+
+
 startListings({
     endpoint: "/api/roommates",
 
@@ -12,6 +122,7 @@ startListings({
         "noise_preference",
         "guest_preference",
         "listing_type",
+        "housing_arrangement",
         "location",
         "rent",
         "move_in_date"
@@ -20,9 +131,20 @@ startListings({
     title: item => item.title,
 
     details: item => [
+
         item.listing_type,
-        `Location: ${item.location}`,
-        `Monthly budget: $${item.rent.toLocaleString("en-US")}`
+
+        item.listing_type === "Seeking a roommate"
+            ? `Housing location: ${item.location || "Not specified"}`
+            : `Preferred location: ${item.location || "Flexible"}`,
+
+        item.listing_type === "Seeking a roommate"
+            ? `Monthly rent per person: $${item.rent.toLocaleString("en-US")}`
+            : `Monthly budget: $${item.rent.toLocaleString("en-US")}`,
+
+        item.listing_type === "Seeking a roommate"
+            ? `Household arrangement: ${item.housing_arrangement || "Not specified"}`
+            : `Preferred arrangement: ${item.housing_arrangement || "Not specified"}`
     ],
 
     renderExtra: (card, item) => {
@@ -174,11 +296,18 @@ startListings({
 
         card.appendChild(lifestyle);
 
+        // Display the appropriate move-in date
         if(item.move_in_date){
+
+            const moveInLabel =
+                item.listing_type === "Seeking a roommate"
+                    ? "Available move-in date"
+                    : "Preferred move-in date";
+
             add(
                 card,
                 "p",
-                `Move-in date: ${item.move_in_date}`
+                `${moveInLabel}: ${item.move_in_date}`
             );
         }
     }

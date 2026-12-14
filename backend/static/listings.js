@@ -114,6 +114,7 @@ function startListings(config){
             form.elements.namedItem(field).value =
                 item[field] ?? "";
         }
+        form.dispatchEvent(new Event("listing:edit"));
 
         heading.textContent = isRoommatePage
             ? "Edit roommate profile"

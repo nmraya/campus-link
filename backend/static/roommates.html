@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,13 +62,13 @@
                         Housing situation
                         <select name="listing_type">
                             <option value="">All types</option>
-                            <option>Offering housing</option>
+                            <option>Seeking a roommate</option>
                             <option>Seeking housing</option>
                         </select>
                     </label>
 
                     <label class="field">
-                        Maximum monthly budget ($)
+                        Maximum monthly cost ($)
                         <input name="max_rent"
                                type="number"
                                min="0"
@@ -194,6 +195,7 @@
 
                     </div>
 
+                    <!-- Housing preferences -->
                     <h3>Housing preferences</h3>
 
                     <div class="roommate-form-grid">
@@ -202,20 +204,53 @@
                             Housing situation
                             <select name="listing_type" required>
                                 <option>Seeking housing</option>
-                                <option>Offering housing</option>
+                                <option>Seeking a roommate</option>
                             </select>
                         </label>
 
                         <label class="field">
-                            Preferred location
+                            <span id="arrangement-label">
+                                Preferred housing arrangement
+                            </span>
+
+                            <select name="housing_arrangement" required>
+                                <option>No preference</option>
+                                <option>Men's shared housing</option>
+                                <option>Women's shared housing</option>
+                                <option>Mixed-gender housing</option>
+                                <option>Not specified</option>
+                            </select>
+                        </label>
+
+                        <label class="field" id="location-preference-field">
+                            Location preference
+
+                            <select id="location-preference">
+                                <option value="flexible">
+                                    I'm flexible
+                                </option>
+
+                                <option value="specific">
+                                    I have a preferred location
+                                </option>
+                            </select>
+                        </label>
+
+                        <label class="field" id="location-field" hidden>
+                            <span id="location-label">
+                                Preferred location
+                            </span>
+
                             <input name="location"
                                    maxlength="120"
-                                   required
                                    placeholder="North Merced">
                         </label>
 
                         <label class="field">
-                            Monthly budget ($)
+                            <span id="rent-label">
+                                Monthly budget ($)
+                            </span>
+
                             <input name="rent"
                                    type="number"
                                    min="0"
@@ -226,7 +261,10 @@
                         </label>
 
                         <label class="field">
-                            Preferred move-in date
+                            <span id="move-in-label">
+                                Preferred move-in date
+                            </span>
+
                             <input name="move_in_date"
                                    type="date">
                         </label>

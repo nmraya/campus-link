@@ -32,6 +32,12 @@ class RoommateListing(db.Model):
     noise_preference = db.Column(db.String(30), nullable=False, default="")
     guest_preference = db.Column(db.String(30), nullable=False, default="")
     move_in_date = db.Column(db.String(20), nullable=False, default="")
+    housing_arrangement = db.Column(
+    db.String(40),
+    nullable=False,
+    default="Not specified",
+    server_default="Not specified"
+    )
 
     owner = db.relationship("User")
 
