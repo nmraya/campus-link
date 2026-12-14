@@ -5,6 +5,12 @@ from database import db, User
 
 auth = Blueprint("auth", __name__)
 
+# Find accounts by username, ignoring capitalization
+def find_users(username):
+    return User.query.filter(
+        db.func.lower(User.username) == db.func.lower(username)
+    ).all()
+
 # Registration
 @auth.route("/api/register", methods = ["POST"])
 def register():
@@ -45,7 +51,7 @@ def register():
     if len(password) > 128:
         return jsonify({"error": "Password is too long"}), 400
 
-    if User.query.filter_by(username=username).first():
+    if find_users(username):
 
         return jsonify({"error": "Username already exists"}), 409
     if User.query.filter_by(email=email).first():
@@ -93,7 +99,12 @@ def login():
     if len(username) > 80 or len(password) > 128:
         return jsonify({"error": "Invalid credentials"}), 400
 
-    user = User.query.filter_by(username=username).first()
+    matches = find_users(username)
+
+    # Older accounts may differ only by capitalization, so prefer an exact match
+    user = next((u for u in matches if u.username == username), None)
+    if not user and len(matches) == 1:
+        user = matches[0]
 
     if not user or not check_password_hash(user.password_hash, password):
 
@@ -195,13 +206,9 @@ def update_info():
         if len(username) > 80:
             return jsonify({"message": "Error username too long" }), 400
 
-        existing_user = User.query.filter_by(username=username).first()
-
-        if existing_user:
-
-            if existing_user.id != user.id:
-
-                return jsonify({"message": "Username already exists"}), 409
+        # Only check when the name really changes, not just its capitalization
+        if username.lower() != user.username.lower() and find_users(username):
+            return jsonify({"message": "Username already exists"}), 409
 
         user.username = username
 
