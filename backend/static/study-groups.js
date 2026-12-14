@@ -91,10 +91,10 @@ function render(groups) {
             addButton(actions, "Join", () => act(`${url}/membership`, "POST", "You joined the group."));
         }
 
-        // Allow students to message the group organizer
-        if (!group.is_owner) {
+        // Only members (other than the owner) can message the organizer
+        if (group.is_member && !group.is_owner) {
             addButton(actions, "Message organizer", () => {
-                window.location.href = `/messages.html?user_id=${group.user_id}`;
+            window.location.href = `/messages.html?user_id=${group.user_id}`;
             });
         }
     }
