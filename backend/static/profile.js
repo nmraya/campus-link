@@ -70,7 +70,7 @@ profileChangeForm.addEventListener("submit", function(event){
         }
         else{
             response.json().then(function(data){
-                alert(data.error);
+                alert(data.error || data.message || "Unable to update profile.");
             })
         }
     })

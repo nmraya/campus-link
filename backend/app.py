@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request, session, redirect
 from werkzeug.middleware.proxy_fix import ProxyFix
 import os
 
-from database import db
+from database import db, User
 from auth import auth
 from roommates import roommates
 from clubs import clubs
@@ -13,7 +13,7 @@ from messages import messages
 # Application configuration
 app = Flask(__name__)
 
-IS_PRODUCTION = os.getenv("RENDER") == "true"
+is_production = os.getenv("RENDER") == "true"
 
 key = os.getenv("SECRET_KEY")
 
@@ -23,8 +23,8 @@ if not key:
 app.secret_key = key
 
 
-# Handle Render's HTTPS reverse proxy
-if IS_PRODUCTION:
+# Render reverse proxy configuration
+if is_production:
     app.wsgi_app = ProxyFix(
         app.wsgi_app,
         x_proto=1
@@ -34,7 +34,7 @@ if IS_PRODUCTION:
 # Session cookie settings
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = IS_PRODUCTION
+app.config["SESSION_COOKIE_SECURE"] = is_production
 
 
 # Database configuration
@@ -58,10 +58,70 @@ app.register_blueprint(study_groups)
 app.register_blueprint(messages)
 
 
+# Create database tables
+with app.app_context():
+    db.create_all()
+
+
+# Protect authenticated pages and API endpoints
+@app.before_request
+def protect_pages():
+
+    protected_pages = {
+        "dashboard.html",
+        "roommates.html",
+        "clubs.html",
+        "study-groups.html",
+        "messages.html",
+        "profile.html",
+        "dashboard",
+        "roommates",
+        "clubs",
+        "study-groups",
+        "messages",
+        "profile"
+    }
+
+    public_api = {
+        "/api/login",
+        "/api/register",
+        "/api/logout"
+    }
+
+    path = request.path.strip("/")
+
+    if path.startswith("static/"):
+        path = path.removeprefix("static/")
+
+    protected_page = path in protected_pages
+
+    protected_api = (
+        request.path.startswith("/api/")
+        and request.path not in public_api
+    )
+
+    if protected_page or protected_api:
+
+        user_id = session.get("user_id")
+
+        if not user_id or db.session.get(User, user_id) is None:
+
+            session.clear()
+
+            if protected_api:
+                return jsonify({
+                    "error": "Please log in to continue."
+                }), 401
+
+            return redirect("/login.html")
+
+
 # Basic CSRF mitigation
 @app.before_request
 def protect_against_csrf():
+
     if request.method in ["POST", "PATCH", "PUT", "DELETE"]:
+
         origin = request.headers.get("Origin")
 
         if origin and origin != request.host_url.rstrip("/"):
@@ -75,19 +135,45 @@ def protect_against_csrf():
             }), 415
 
 
-# Welcome endpoint
+# Prevent caching of HTML pages and API responses
+@app.after_request
+def prevent_page_caching(response):
+
+    if (
+        response.mimetype == "text/html"
+        or request.path.startswith("/api/")
+    ):
+
+        response.headers["Cache-Control"] = (
+            "no-store, no-cache, must-revalidate, max-age=0"
+        )
+
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+
+    return response
+
+
+# Render health check
+@app.route("/healthz")
+def health_check():
+    return jsonify({"status": "healthy"}), 200
+
+
+# Homepage
 @app.route("/")
 def home():
-    if session.get("user_id"):
-        return redirect("/dashboard.html")
+
+    user_id = session.get("user_id")
+
+    if user_id:
+
+        if db.session.get(User, user_id) is not None:
+            return redirect("/dashboard.html")
+
+        session.clear()
 
     return app.send_static_file("index.html")
-
-
-# Health check endpoint
-@app.route("/health")
-def health():
-    return jsonify({"status": "ok"}), 200
 
 
 # Serve HTML pages
@@ -96,15 +182,6 @@ def serve_page(page):
     return app.send_static_file(page + ".html")
 
 
-# Create database tables when the application starts
-with app.app_context():
-    db.create_all()
-
-
 # Local development server
 if __name__ == "__main__":
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=not IS_PRODUCTION
-    )
+    app.run(debug=not is_production)
