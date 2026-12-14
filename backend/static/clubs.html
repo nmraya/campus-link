@@ -84,11 +84,7 @@
             <div class="listing-toolbar">
                 <h2>Explore clubs</h2>
 
-                <button class="button button-gold"
-                        type="button"
-                        id="toggle-create">
-                    + Create club listing
-                </button>
+                <a class="button button-gold" type="button" id="toggle-create" href="https://ucmerced.presence.io/Organization/create">Want to create a club?</a>
             </div>
 
             <!-- Disclaimer and data attribution -->
@@ -120,77 +116,7 @@
                 </p>
             </div>
 
-            <!-- Hidden creation form -->
-            <section class="box member2-panel"
-                     id="create-panel" hidden>
-
-                <h2 id="form-heading">Create a club listing</h2>
-
-                <form id="listing-form">
-                    <label class="field">
-                        Club name
-                        <input name="name"
-                               maxlength="100"
-                               required>
-                    </label>
-
-                    <label class="field">
-                        Category
-                        <select name="category" required>
-                            <option>Academic</option>
-                            <option>Professional</option>
-                            <option>Cultural</option>
-                            <option>Recreational</option>
-                            <option>Service</option>
-                            <option>Other</option>
-                        </select>
-                    </label>
-
-                    <label class="field">
-                        Meeting time and place
-                        <input name="meeting"
-                               maxlength="200"
-                               required
-                               placeholder="Wednesdays at 5 PM, campus library">
-                    </label>
-
-                    <label class="field">
-                        Public club contact
-                        <input name="contact"
-                               maxlength="150"
-                               required
-                               placeholder="Official club website or social handle">
-
-                        <small class="muted">
-                            Do not include personal student email addresses.
-                        </small>
-                    </label>
-
-                    <label class="field">
-                        Description
-                        <textarea name="description"
-                                  maxlength="2000"
-                                  rows="4"
-                                  required
-                                  placeholder="What does your organization do?"></textarea>
-                    </label>
-
-                    <div class="member2-actions">
-                        <button class="button button-gold"
-                                type="submit"
-                                id="save-listing">
-                            Create listing
-                        </button>
-
-                        <button class="button button-secondary"
-                                type="button"
-                                id="cancel-edit"
-                                hidden>
-                            Cancel edit
-                        </button>
-                    </div>
-                </form>
-            </section>
+            
 
             <!-- Club cards -->
             <section>

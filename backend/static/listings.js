@@ -225,7 +225,7 @@ function startListings(config){
             actions.className = "member2-actions";
 
             // Owners can edit or delete their listings
-            if(item.is_owner){
+            if(isRoommatePage && item.is_owner){
                 const edit = addText(
                     actions,
                     "button",
@@ -346,10 +346,12 @@ function startListings(config){
             loadListings();
         });
 
+    if(cancel){
     cancel.addEventListener("click", resetForm);
+    }
 
     // Create or update a listing
-    form.addEventListener("submit", async event => {
+    form?.addEventListener("submit", async event => {
         event.preventDefault();
 
         const data = Object.fromEntries(new FormData(form));
