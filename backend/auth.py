@@ -105,6 +105,39 @@ def login():
 
     return jsonify({"message": "Login successful"}), 200
 
+# Change password for the logged in user
+@auth.route("/api/me/password", methods=["PATCH"])
+def change_password():
+    user_id = session.get("user_id")
+    user = db.session.get(User, user_id) if user_id else None
+    if not user:
+        return jsonify({"error": "User not logged in"}), 401
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request data"}), 400
+
+    current = data.get("current_password")
+    new = data.get("new_password")
+
+    if (not isinstance(current, str) or len(current) > 128
+            or not check_password_hash(user.password_hash, current)):
+        return jsonify({"error": "Current password is incorrect"}), 400
+
+    if not isinstance(new, str) or not new.strip():
+        return jsonify({"error": "Invalid new password"}), 400
+
+    if len(new) < 8:
+        return jsonify({"error": "Password must be at least 8 characters"}), 400
+
+    if len(new) > 128:
+        return jsonify({"error": "Password is too long"}), 400
+
+    user.password_hash = generate_password_hash(new)
+    db.session.commit()
+
+    return jsonify({"message": "Password changed successfully"}), 200
+
 # Logout
 @auth.route("/api/logout", methods = ["POST"])
 def logout():

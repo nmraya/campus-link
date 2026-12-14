@@ -28,7 +28,8 @@
     margin-bottom: 25px;
 }
 
-#profile-change-form {
+#profile-change-form,
+#password-change-form {
     display: grid;
     gap: 20px;
 }
@@ -123,4 +124,8 @@
     .profile-actions .button {
         text-align: center;
     }
+}
+
+.profile-card + .profile-card {
+    margin-top: 24px;
 }

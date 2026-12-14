@@ -94,3 +94,31 @@ document.getElementById("logout-btn").addEventListener("click", async () =>{
         alert("Something went wrong. Please try again.");
     }
 });
+
+const passwordForm = document.getElementById("password-change-form");
+passwordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = document.getElementById("password-status");
+    const current_password = document.getElementById("current_password").value;
+    const new_password = document.getElementById("new_password").value;
+
+    if (new_password !== document.getElementById("confirm_password").value) {
+        status.textContent = "New passwords do not match.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/me/password", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ current_password, new_password })
+        });
+        const data = await response.json();
+        status.textContent = data.message || data.error || "Unable to change password.";
+        if (response.ok) {
+            passwordForm.reset();
+        }
+    } catch (error) {
+        status.textContent = "Something went wrong. Please try again.";
+    }
+});

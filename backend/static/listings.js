@@ -287,7 +287,7 @@ function startListings(config){
                     actions,
                     "button",
                     isRoommatePage
-                        ? "Message roommate"
+                        ? "Message"
                         : "Message listing owner"
                 );
 
