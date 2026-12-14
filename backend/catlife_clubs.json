@@ -28,20 +28,6 @@
     "contact": "https://ucmerced.presence.io/organization/african-student-union"
   },
   {
-    "name": "Agricultural Insects & Plants",
-    "category": "Academic",
-    "description": "CatLife categories: Academic, Graduate Student Organization, Undergraduate Student Organization, Special Interest. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/agricultural-insects-plants"
-  },
-  {
-    "name": "AgTech",
-    "category": "Cultural",
-    "description": "CatLife categories: Special Interest, Academic, Community Service, Cultural, Art, Music, Leadership, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/agtech"
-  },
-  {
     "name": "Alpha Kappa Psi",
     "category": "Professional",
     "description": "CatLife categories: Undergraduate Student Organization, Professional, Leadership, Fraternity & Sorority. Visit CatLife for organization details.",
@@ -91,13 +77,6 @@
     "contact": "https://ucmerced.presence.io/organization/american-society-of-biochemistry-and-molecular-biology"
   },
   {
-    "name": "American Society Of Civil Engineers Student Chapter at UC Merced",
-    "category": "Professional",
-    "description": "CatLife categories: Professional, Undergraduate Student Organization, Leadership. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/american-society-of-civil-engineers-student-chapter-at-uc-merced"
-  },
-  {
     "name": "American Society of Mechanical Engineers at UC Merced",
     "category": "Professional",
     "description": "CatLife categories: Professional, Undergraduate Student Organization, Social. Visit CatLife for organization details.",
@@ -126,13 +105,6 @@
     "contact": "https://ucmerced.presence.io/organization/asian-pacific-american-medical-student-association-uc-merced"
   },
   {
-    "name": "Associated Students of UC Merced",
-    "category": "Professional",
-    "description": "CatLife categories: Leadership, Professional, Undergraduate Student Organization, UC Merced Department or Area, Student Government. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/associated-students-of-uc-merced"
-  },
-  {
     "name": "Association for Computing Machinery",
     "category": "Professional",
     "description": "CatLife categories: Professional, Undergraduate Student Organization, Graduate Student Organization, Academic. Visit CatLife for organization details.",
@@ -147,13 +119,6 @@
     "contact": "https://ucmerced.presence.io/organization/astronomy-club-3"
   },
   {
-    "name": "AWS Student Builder Group at UC Merced",
-    "category": "Other",
-    "description": "CatLife categories: Undergraduate Student Organization. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/aws-student-builder-group-at-uc-merced"
-  },
-  {
     "name": "Ballet Folklórico",
     "category": "Cultural",
     "description": "CatLife categories: Special Interest, Recreation and Athletics, Cultural, Dance. Visit CatLife for organization details.",
@@ -166,13 +131,6 @@
     "description": "CatLife categories: Cultural, Social. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/bangladeshi-student-association"
-  },
-  {
-    "name": "Battery Workforce Challenge",
-    "category": "Professional",
-    "description": "CatLife categories: Professional. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/battery-workforce-challenge"
   },
   {
     "name": "Bhagat Puran Singh Health Initiative",
@@ -301,20 +259,6 @@
     "contact": "https://ucmerced.presence.io/organization/campus-2-community-outreach"
   },
   {
-    "name": "Campus Activities Board",
-    "category": "Professional",
-    "description": "CatLife categories: Community Service, Social, Leadership, Undergraduate Student Organization, Professional. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/campus-activities-board"
-  },
-  {
-    "name": "Campus Advocacy, Resources and Education",
-    "category": "Service",
-    "description": "CatLife categories: UC Merced Department or Area, Advocacy. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/campus-advocacy-resources-and-education"
-  },
-  {
     "name": "Campus Compass",
     "category": "Academic",
     "description": "CatLife categories: Undergraduate Student Organization, Academic. Visit CatLife for organization details.",
@@ -343,13 +287,6 @@
     "contact": "https://ucmerced.presence.io/organization/chemists-who-care"
   },
   {
-    "name": "Chess Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Social, Special Interest. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/chess-club"
-  },
-  {
     "name": "Chi Alpha: Merced Christian Fellowship",
     "category": "Other",
     "description": "CatLife categories: Faith Based. Visit CatLife for organization details.",
@@ -371,13 +308,6 @@
     "contact": "https://ucmerced.presence.io/organization/choir-club"
   },
   {
-    "name": "Christians on Campus at UCM",
-    "category": "Other",
-    "description": "CatLife categories: Faith Based, Undergraduate Student Organization. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/christians-on-campus-at-ucm"
-  },
-  {
     "name": "Cognitive Science Student Association",
     "category": "Academic",
     "description": "CatLife categories: Social, Academic, Special Interest, Undergraduate Student Organization. Visit CatLife for organization details.",
@@ -390,27 +320,6 @@
     "description": "CatLife categories: Leadership, Special Interest, Undergraduate Student Organization, Advocacy. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/college-democrats-at-uc-merced"
-  },
-  {
-    "name": "Community Campus Garden",
-    "category": "Recreational",
-    "description": "CatLife categories: Community Service, Social, UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/community-campus-garden"
-  },
-  {
-    "name": "Community Engagement Center",
-    "category": "Service",
-    "description": "CatLife categories: UC Merced Department or Area, Community Service. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/community-engagement-center"
-  },
-  {
-    "name": "Cosplay-Cats at UC Merced",
-    "category": "Recreational",
-    "description": "CatLife categories: Special Interest, Art, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/cosplay-cats-at-uc-merced"
   },
   {
     "name": "Crochet Club",
@@ -446,20 +355,6 @@
     "description": "CatLife categories: Fraternity & Sorority. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/delta-gamma"
-  },
-  {
-    "name": "Delta Sigma Pi",
-    "category": "Professional",
-    "description": "CatLife categories: Fraternity & Sorority, Leadership, Community Service, Professional, Undergraduate Student Organization. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/delta-sigma-pi"
-  },
-  {
-    "name": "Delta Sigma Theta Sorority, Incorporated",
-    "category": "Cultural",
-    "description": "CatLife categories: Cultural, Fraternity & Sorority. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/delta-sigma-theta-sorority-incorporated"
   },
   {
     "name": "Dermatology and Health Sciences Association",
@@ -511,27 +406,6 @@
     "contact": "https://ucmerced.presence.io/organization/el-club-de-espa-ol"
   },
   {
-    "name": "Experiential Learning",
-    "category": "Professional",
-    "description": "CatLife categories: Leadership, Community Service, Professional. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/experiential-learning"
-  },
-  {
-    "name": "Fashion Forward at UC Merced",
-    "category": "Recreational",
-    "description": "CatLife categories: Special Interest, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/fashion-forward-at-uc-merced"
-  },
-  {
-    "name": "Financial Wellness Center",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/financial-wellness-center"
-  },
-  {
     "name": "First Generation Collective",
     "category": "Academic",
     "description": "CatLife categories: Undergraduate Student Organization, Advocacy, Academic, Leadership, Social. Visit CatLife for organization details.",
@@ -539,32 +413,11 @@
     "contact": "https://ucmerced.presence.io/organization/first-generation-collective"
   },
   {
-    "name": "Fraternity and Sorority Council",
-    "category": "Other",
-    "description": "CatLife categories: Fraternity & Sorority, Leadership. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/fraternity-and-sorority-council"
-  },
-  {
-    "name": "Fraternity and Sorority Life",
-    "category": "Cultural",
-    "description": "CatLife categories: Community Service, Cultural, Leadership, Fraternity & Sorority, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/fraternity-and-sorority-life"
-  },
-  {
     "name": "Future Industrial Organizational Psychologists",
     "category": "Professional",
     "description": "CatLife categories: Special Interest, Professional, Undergraduate Student Organization, Social, Academic. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/future-industrial-organizational-psychologists"
-  },
-  {
-    "name": "Game Ain't Based of Sympathy",
-    "category": "Recreational",
-    "description": "CatLife categories: Gaming. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/game-aint-based-of-sympathy"
   },
   {
     "name": "Game Development Club",
@@ -614,13 +467,6 @@
     "description": "CatLife categories: Undergraduate Student Organization, Professional. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/hackmerced"
-  },
-  {
-    "name": "Health Promotion",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/health-promotion"
   },
   {
     "name": "Healthy Food Association",
@@ -721,27 +567,6 @@
     "contact": "https://ucmerced.presence.io/organization/isight-pre-optometry-vision"
   },
   {
-    "name": "JOYS",
-    "category": "Service",
-    "description": "CatLife categories: Community Service, Leadership, Advocacy, Wellness. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/joys"
-  },
-  {
-    "name": "Kairos",
-    "category": "Cultural",
-    "description": "CatLife categories: Cultural, Dance, Social, Undergraduate Student Organization, Special Interest. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/kairos"
-  },
-  {
-    "name": "Kappa Alpha Psi Fraternity, Inc.",
-    "category": "Cultural",
-    "description": "CatLife categories: Fraternity & Sorority, Cultural. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/kappa-alpha-psi-fraternity-inc"
-  },
-  {
     "name": "Kappa Delta Chi",
     "category": "Cultural",
     "description": "CatLife categories: Cultural, Fraternity & Sorority. Visit CatLife for organization details.",
@@ -770,39 +595,11 @@
     "contact": "https://ucmerced.presence.io/organization/la-familia"
   },
   {
-    "name": "Lambda Alliance",
-    "category": "Cultural",
-    "description": "CatLife categories: Undergraduate Student Organization, Cultural, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/lambda-alliance-3"
-  },
-  {
-    "name": "Mandarin & Cantonese Language Exchange",
-    "category": "Cultural",
-    "description": "CatLife categories: Cultural, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/mandarin-cantonese-language-exchange"
-  },
-  {
-    "name": "Margo F. Souza Student Leadership Center",
-    "category": "Professional",
-    "description": "CatLife categories: Leadership, UC Merced Department or Area, Professional. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/margo-f-souza-student-leadership-center"
-  },
-  {
     "name": "Mariachi los Bobcats",
     "category": "Cultural",
     "description": "CatLife categories: Undergraduate Student Organization, Art, Cultural, Leadership, Music. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/mariachi-los-bobcats"
-  },
-  {
-    "name": "Martial Arts Club",
-    "category": "Cultural",
-    "description": "CatLife categories: Special Interest, Wellness, Cultural, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/martial-arts-club"
   },
   {
     "name": "Materials Research Society",
@@ -824,20 +621,6 @@
     "description": "CatLife categories: Community Service, Social, Leadership, Undergraduate Student Organization, Wellness. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/medlife"
-  },
-  {
-    "name": "Merced 4 K-pop",
-    "category": "Cultural",
-    "description": "CatLife categories: Dance, Art, Cultural, Social, Music. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/merced-4-k-pop"
-  },
-  {
-    "name": "Merced Badminton Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/merced-badminton-club"
   },
   {
     "name": "Merced Cybersecurity",
@@ -903,13 +686,6 @@
     "contact": "https://ucmerced.presence.io/organization/model-shipbuilding-club"
   },
   {
-    "name": "Movimiento Estudiantil Chicano de Aztlán",
-    "category": "Cultural",
-    "description": "CatLife categories: Community Service, Cultural, Leadership, Social, Advocacy, Student Government. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/movimiento-estudiantil-chicano-de-aztl-n"
-  },
-  {
     "name": "Multicultural Medical Alliance",
     "category": "Professional",
     "description": "CatLife categories: Community Service, Leadership, Professional, Advocacy, Medical/Health. Visit CatLife for organization details.",
@@ -945,20 +721,6 @@
     "contact": "https://ucmerced.presence.io/organization/national-society-of-black-engineers"
   },
   {
-    "name": "Native and Indigenous Student Coalition",
-    "category": "Cultural",
-    "description": "CatLife categories: Social, Leadership, Community Service, Academic, Art, Cultural, Wellness. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/native-and-indigenous-student-coalition"
-  },
-  {
-    "name": "Nigerian Student Association",
-    "category": "Cultural",
-    "description": "CatLife categories: Cultural, Social, Undergraduate Student Organization. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/nigerian-student-association"
-  },
-  {
     "name": "Nikkei Student Union",
     "category": "Cultural",
     "description": "CatLife categories: Cultural, Art, Music, Undergraduate Student Organization. Visit CatLife for organization details.",
@@ -973,53 +735,11 @@
     "contact": "https://ucmerced.presence.io/organization/nintendo-wii-club"
   },
   {
-    "name": "NOBCChE (National Organization for the Professional Advancement of Black Chemists and Chemical Engineers)UC Merced Chapter",
-    "category": "Cultural",
-    "description": "CatLife categories: Academic, Cultural, Graduate Student Organization, Undergraduate Student Organization, Professional. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/nobcche-national-organization-for-the-professional-advancement-of-black-chemists-and-chemical-engineers-uc-merced-chapter"
-  },
-  {
     "name": "Off Duty Wellness",
     "category": "Other",
     "description": "CatLife categories: Wellness. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/off-duty-wellness"
-  },
-  {
-    "name": "Office of Financial Aid & Scholarships",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/office-of-financial-aid-scholarships"
-  },
-  {
-    "name": "Office of Social Justice Initiatives and Identity Programs",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/office-of-social-justice-initiatives-and-identity-programs"
-  },
-  {
-    "name": "Office of Student Involvement",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/office-of-student-involvement"
-  },
-  {
-    "name": "Office of Student Rights and Responsibilities",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/office-of-student-rights-and-responsibilities"
-  },
-  {
-    "name": "Office of the Ombuds",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/office-of-the-ombuds"
   },
   {
     "name": "Operation Smile Club",
@@ -1034,20 +754,6 @@
     "description": "CatLife categories: Community Service, Academic, Professional. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/paleontology-and-life"
-  },
-  {
-    "name": "Panjabi Students' Union",
-    "category": "Cultural",
-    "description": "CatLife categories: Academic, Cultural, Social, Advocacy. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/panjabi-students-union"
-  },
-  {
-    "name": "PERIOD. at UC Merced",
-    "category": "Service",
-    "description": "CatLife categories: Wellness, Advocacy, Undergraduate Student Organization, Community Service. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/period-at-uc-merced"
   },
   {
     "name": "Phi Mu",
@@ -1076,13 +782,6 @@
     "description": "CatLife categories: Undergraduate Student Organization, Special Interest, Professional, Medical/Health, Advocacy, Leadership, Social, Community Service. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/pre-veterinary-club"
-  },
-  {
-    "name": "Professional Fraternity Council",
-    "category": "Professional",
-    "description": "CatLife categories: Leadership, Fraternity & Sorority, Professional. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/professional-fraternity-council"
   },
   {
     "name": "Project Rural India Social and Health Improvement",
@@ -1148,13 +847,6 @@
     "contact": "https://ucmerced.presence.io/organization/raunak-merced-di"
   },
   {
-    "name": "Research and Development",
-    "category": "Professional",
-    "description": "CatLife categories: Undergraduate Student Organization, Special Interest, Professional, Social, Leadership, Academic. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/research-and-development"
-  },
-  {
     "name": "Robotics Society",
     "category": "Professional",
     "description": "CatLife categories: Academic, Undergraduate Student Organization, Professional. Visit CatLife for organization details.",
@@ -1188,13 +880,6 @@
     "description": "CatLife categories: Fraternity & Sorority, Leadership, Social, Academic, Community Service, Undergraduate Student Organization. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/sigma-chi"
-  },
-  {
-    "name": "Sigma Delta Pi",
-    "category": "Other",
-    "description": "CatLife categories: Undergraduate Student Organization. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/sigma-delta-pi"
   },
   {
     "name": "Sigma Theta Psi",
@@ -1288,13 +973,6 @@
     "contact": "https://ucmerced.presence.io/organization/soulaan-student-society"
   },
   {
-    "name": "South Asian Student Association",
-    "category": "Cultural",
-    "description": "CatLife categories: Cultural, Community Service, Social. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/south-asian-student-association"
-  },
-  {
     "name": "Stars of Hope",
     "category": "Professional",
     "description": "CatLife categories: Medical/Health, Advocacy, Leadership, Community Service. Visit CatLife for organization details.",
@@ -1316,25 +994,11 @@
     "contact": "https://ucmerced.presence.io/organization/student-filmmakers-association"
   },
   {
-    "name": "Students for Justice in Palestine",
-    "category": "Recreational",
-    "description": "CatLife categories: Undergraduate Student Organization, Special Interest, Advocacy. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/students-for-justice-in-palestine"
-  },
-  {
     "name": "Students for Veterans",
     "category": "Recreational",
     "description": "CatLife categories: Wellness, Advocacy, Community Service, Social. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/students-for-veterans"
-  },
-  {
-    "name": "Students United for Reproductive and Gender Equity @ UC Merced",
-    "category": "Professional",
-    "description": "CatLife categories: Undergraduate Student Organization, Wellness, Medical/Health, Advocacy. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/students-united-for-reproductive-and-gender-equity-uc-merced"
   },
   {
     "name": "Super Smash Brother's Club",
@@ -1379,13 +1043,6 @@
     "contact": "https://ucmerced.presence.io/organization/the-chemistry-society"
   },
   {
-    "name": "The Creative Writing, Literature, and Poetry Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Social, Art, Undergraduate Student Organization. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/the-creative-writing-literature-and-poetry-club"
-  },
-  {
     "name": "The Fusion Club",
     "category": "Academic",
     "description": "CatLife categories: Academic. Visit CatLife for organization details.",
@@ -1405,13 +1062,6 @@
     "description": "CatLife categories: Undergraduate Student Organization. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/the-historical-society"
-  },
-  {
-    "name": "The Human Help Project at UC Merced",
-    "category": "Service",
-    "description": "CatLife categories: Community Service. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/the-human-help-project-at-uc-merced"
   },
   {
     "name": "The National Society of Leadership and Success at UC Merced",
@@ -1456,13 +1106,6 @@
     "contact": "https://ucmerced.presence.io/organization/the-reading-club"
   },
   {
-    "name": "The Vernal Pool",
-    "category": "Academic",
-    "description": "CatLife categories: Undergraduate Student Organization, Academic, Art. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/the-vernal-pool"
-  },
-  {
     "name": "The Whimsical Workshop: Crafting Club",
     "category": "Recreational",
     "description": "CatLife categories: Special Interest, Social, Art. Visit CatLife for organization details.",
@@ -1491,46 +1134,11 @@
     "contact": "https://ucmerced.presence.io/organization/trading-card-game-club"
   },
   {
-    "name": "Transfer, Returning, Veteran Student Services",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/transfer-returning-veteran-student-services"
-  },
-  {
     "name": "Trenzas Sin Fronteras",
     "category": "Service",
     "description": "CatLife categories: Advocacy. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/trenzas-sin-fronteras"
-  },
-  {
-    "name": "UC Merced Extension",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/uc-merced-extension"
-  },
-  {
-    "name": "UC Merced Men's Soccer Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/uc-merced-mens-soccer-club"
-  },
-  {
-    "name": "UC Merced Swim Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Social, Special Interest, Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/uc-merced-swim-club"
-  },
-  {
-    "name": "UCM Archery Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/ucm-archery-club"
   },
   {
     "name": "UCM Beyblade club",
@@ -1540,20 +1148,6 @@
     "contact": "https://ucmerced.presence.io/organization/ucm-beyblade-club"
   },
   {
-    "name": "UCM Cheer Team",
-    "category": "Recreational",
-    "description": "CatLife categories: Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/ucm-cheer-team"
-  },
-  {
-    "name": "UCM Dance Team",
-    "category": "Recreational",
-    "description": "CatLife categories: Recreation and Athletics, Dance. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/ucm-dance-team"
-  },
-  {
     "name": "UCM Ritmo Latino",
     "category": "Cultural",
     "description": "CatLife categories: Art, Dance, Cultural. Visit CatLife for organization details.",
@@ -1561,46 +1155,11 @@
     "contact": "https://ucmerced.presence.io/organization/ucm-ritmo-latino"
   },
   {
-    "name": "UCM Softball Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/ucm-softball-club"
-  },
-  {
-    "name": "UCM Tennis Club",
-    "category": "Recreational",
-    "description": "CatLife categories: Social, Recreation and Athletics. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/ucm-tennis-club"
-  },
-  {
-    "name": "Undergraduate Research Journal",
-    "category": "Professional",
-    "description": "CatLife categories: Leadership, Academic, Undergraduate Student Organization, Professional, UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/undergraduate-research-journal"
-  },
-  {
-    "name": "University Honors Club",
-    "category": "Professional",
-    "description": "CatLife categories: Undergraduate Student Organization, Professional, Academic, Community Service, Graduate Student Organization, Leadership. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/university-honors-club"
-  },
-  {
     "name": "Valley Lung Initiative",
     "category": "Professional",
     "description": "CatLife categories: Community Service, Medical/Health. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/valley-lung-initiative"
-  },
-  {
-    "name": "Vanguard Engineering Society",
-    "category": "Professional",
-    "description": "CatLife categories: Undergraduate Student Organization, Professional, UC Merced Department or Area, Student Government, Leadership. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/vanguard-engineering-society"
   },
   {
     "name": "VIDA Volunteer Organization",
@@ -1638,13 +1197,6 @@
     "contact": "https://ucmerced.presence.io/organization/yamabuki-taiko"
   },
   {
-    "name": "Yosemite Leadership Program",
-    "category": "Other",
-    "description": "CatLife categories: UC Merced Department or Area. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/yosemite-leadership-program"
-  },
-  {
     "name": "Young Artists' Movement",
     "category": "Cultural",
     "description": "CatLife categories: Social, Art, Cultural, Special Interest. Visit CatLife for organization details.",
@@ -1657,13 +1209,6 @@
     "description": "CatLife categories: Leadership, Special Interest, Undergraduate Student Organization. Visit CatLife for organization details.",
     "meeting": "Check CatLife for current meeting details.",
     "contact": "https://ucmerced.presence.io/organization/young-democratic-socialists-of-america"
-  },
-  {
-    "name": "Younglife College UC Merced",
-    "category": "Recreational",
-    "description": "CatLife categories: Wellness, Undergraduate Student Organization, Social, Leadership, Faith Based. Visit CatLife for organization details.",
-    "meeting": "Check CatLife for current meeting details.",
-    "contact": "https://ucmerced.presence.io/organization/younglife-college-uc-merced"
   },
   {
     "name": "Youth Advisory Council",
