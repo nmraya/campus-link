@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Messages | CampusLink</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/messages.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <div class="container">
+        <h2>Messages</h2>
+        <p>Connect with other UC Merced students.</p>
+
+        <div class="messaging-layout">
+
+            <div class="box messaging-sidebar">
+                <h3>Conversations</h3>
+
+                <div id="inbox"></div>
+
+                <hr>
+
+                <h3>New Message</h3>
+
+                <input type="text" id="user-search"
+                       placeholder="Search students...">
+
+                <div id="user-list"></div>
+            </div>
+
+            <div class="box messaging-chat">
+                <h3 id="chat-title">Select a conversation</h3>
+
+                <div id="message-list"></div>
+
+                <form id="message-form" hidden>
+                    <input type="text" id="message-input"
+                           placeholder="Type a message..."
+                           maxlength="2000" required>
+
+                    <button class="button" type="submit">
+                        Send
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/static/nav.js"></script>
+    <script src="/static/messages.js"></script>
+</body>
+</html>

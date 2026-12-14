@@ -5,6 +5,7 @@ from auth import auth
 from roommates import roommates
 from clubs import clubs
 from study_groups import study_groups
+from messages import messages
 
 
 # Application configuration
@@ -30,6 +31,7 @@ app.register_blueprint(auth)
 app.register_blueprint(roommates)
 app.register_blueprint(clubs)
 app.register_blueprint(study_groups)
+app.register_blueprint(messages)
 
 
 # Basic CSRF mitigation

@@ -1,5 +1,5 @@
 from flask_sqlalchemy import SQLAlchemy
-
+from datetime import datetime, timezone
 db = SQLAlchemy()
 
 class User(db.Model):
@@ -54,3 +54,24 @@ class StudyGroup(db.Model):
     location = db.Column(db.String(120), nullable=False)
     owner = db.relationship("User")
     members = db.relationship("User", secondary=study_group_members)
+
+class Message(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    sender_id = db.Column(
+        db.Integer, db.ForeignKey("user.id"), nullable=False
+    )
+
+    receiver_id = db.Column(
+        db.Integer, db.ForeignKey("user.id"), nullable=False
+    )
+
+    content = db.Column(db.Text, nullable=False)
+
+    timestamp = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    is_read = db.Column(db.Boolean, default=False, nullable=False)
