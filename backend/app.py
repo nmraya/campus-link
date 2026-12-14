@@ -155,6 +155,7 @@ def prevent_page_caching(response):
 
 
 # Render health check
+@app.route("/health")
 @app.route("/healthz")
 def health_check():
     return jsonify({"status": "healthy"}), 200
