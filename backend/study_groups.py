@@ -16,6 +16,7 @@ def current_user():
 def group_to_dict(group, user):
     return {
         "id": group.id,
+        "user_id": group.user_id,
         **{field: getattr(group, field) for field in LIMITS},
         "username": group.owner.username,
         "members": [member.username for member in group.members],

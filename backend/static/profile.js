@@ -78,3 +78,19 @@ profileChangeForm.addEventListener("submit", function(event){
 
 
 })
+
+document.getElementById("logout-btn").addEventListener("click", async () =>{
+     try {
+        const response = await fetch("/api/logout", {
+            method: "POST"
+        });
+
+        if (response.ok) {
+            window.location.replace("/login.html");
+        } else {
+            alert("Unable to log out.");
+        }
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+    }
+});

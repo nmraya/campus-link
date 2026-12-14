@@ -90,6 +90,13 @@ function render(groups) {
         } else {
             addButton(actions, "Join", () => act(`${url}/membership`, "POST", "You joined the group."));
         }
+
+        // Allow students to message the group organizer
+        if (!group.is_owner) {
+            addButton(actions, "Message organizer", () => {
+                window.location.href = `/messages.html?user_id=${group.user_id}`;
+            });
+        }
     }
 }
 
